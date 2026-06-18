@@ -234,6 +234,13 @@ i.fa, i.fas, i.fab, i.far {
 .slide-bg-2 { background-image: url("../slides/slide-2.webp"); }
 .slide-bg-3 { background-image: url("../slides/slide-3.webp"); }
 
+/* On mobile, shift slide-1 to show the person (right side of image) */
+@media only screen and (max-width: 767px) {
+    .slide-bg-1 { background-position: 75% center !important; }
+    .slide-bg-2 { background-position: 65% center !important; }
+    .slide-bg-3 { background-position: 60% center !important; }
+}
+
 /* ── Header top: single line on mobile — hide email/phone ── */
 @media only screen and (max-width: 991px) {
     .header-top .contact-list-two li:not(:first-child) { display: none !important; }

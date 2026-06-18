@@ -2,12 +2,19 @@
 include 'config/config.php';
 include 'libs/App.php';
 
-// Fetch events with nominations open
-$eventsResp = tuqio_api('/api/public/events');
+// Fetch only this client's events — never show other clients' events on this subsite
+$eventsResp = tuqio_api('/api/public/events?client=' . CLIENT_SLUG, 300);
 $allEvents  = $eventsResp['data'] ?? [];
-$nomEvents  = array_filter($allEvents, fn($e) => !empty($e['has_nominations']) || ($e['current_phase'] ?? '') === 'nomination');
+$nomEvents  = $allEvents; // show all client events regardless of nomination flag
 
-$selectedSlug  = $_GET['event'] ?? (count($nomEvents) === 1 ? (array_values($nomEvents)[0]['slug'] ?? '') : '');
+// Auto-select the only event (or the one passed via ?event=)
+$_autoSlug = '';
+if (count($nomEvents) === 1) { $_autoSlug = array_values($nomEvents)[0]['slug'] ?? ''; }
+elseif (count($nomEvents) > 1) {
+    foreach ($nomEvents as $_ne) { if (!empty($_ne['is_featured'])) { $_autoSlug = $_ne['slug'] ?? ''; break; } }
+    if (!$_autoSlug) $_autoSlug = array_values($nomEvents)[0]['slug'] ?? '';
+}
+$selectedSlug  = $_GET['event'] ?? $_autoSlug;
 $categoryParam = $_GET['category'] ?? '';
 $selectedCatId = 0;
 $selectedCat   = null;
