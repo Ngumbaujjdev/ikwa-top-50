@@ -76,11 +76,15 @@ a:hover { color: var(--dfa-gold-dark); }
 .sec-title h2 em  { color: var(--dfa-gold); font-style: normal; }
 
 /* ── Page title bg + breadcrumb ── */
-.page-title         { background-color: var(--dfa-primary); }
-.page-title:before  { background: var(--dfa-primary) !important; }
-/* Gallery banner — show the background image with a semi-transparent overlay */
-.page-title.has-bg-image { background-color: transparent; }
-.page-title.has-bg-image:before { background: rgba(35,31,32,0.55) !important; }
+.page-title {
+    background-image: url("../slides/kenya-breadcrump.webp");
+    background-size: cover;
+    background-position: center top;
+    min-height: 220px;
+}
+.page-title:before  { background: rgba(55,19,17,0.72) !important; }
+/* Page with a specific inline image (e.g. about.php) */
+.page-title.has-bg-image:before { background: rgba(35,31,32,0.58) !important; }
 .page-breadcrumb li a { color: #fff; opacity: .7; }
 .page-breadcrumb li a:hover { opacity: 1; }
 
@@ -214,9 +218,9 @@ i.fa, i.fas, i.fab, i.far {
 }
 
 /* ── Slide background images ── */
-.slide-bg-1 { background-image: url("../slides/slider.webp"); }
-.slide-bg-2 { background-image: url("../slides/slider.webp"); }
-.slide-bg-3 { background-image: url("../slides/slider.webp"); }
+.slide-bg-1 { background-image: url("../slides/slide-1.webp"); }
+.slide-bg-2 { background-image: url("../slides/slide-2.webp"); }
+.slide-bg-3 { background-image: url("../slides/slide-3.webp"); }
 
 /* ── Slide 1: radial gradient overlay (gold centre → black, mirrors mema) ── */
 .slide-bg-1:before {

@@ -106,7 +106,7 @@ function ticket_status($t) {
 <?php include 'includes/hidden-bar.php'; ?>
 
 <!-- Page Title -->
-<section class="page-title" style="background-image:url(<?= SITE_URL ?>/assets/images/digitaly-fit-gallery/awards.jpg);">
+<section class="page-title" style="background-image:url(<?= SITE_URL ?>/assets/slides/kenya-breadcrump.webp);">
     <div class="anim-icons full-width"><span class="icon icon-bull-eye"></span><span class="icon icon-dotted-circle"></span></div>
     <div class="auto-container">
         <div class="title-outer">

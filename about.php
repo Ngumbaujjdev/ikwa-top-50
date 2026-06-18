@@ -82,8 +82,8 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 /* ── Pre-tag label ── */
 .pre-tag {
     display: inline-block;
-    background: rgba(191,158,68,0.1);
-    color: #FDD25B;
+    background: rgba(219,106,39,0.1);
+    color: #DB6A27;
     font-size: .72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -113,7 +113,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 }
 .split-label {
     font-size: .72rem; text-transform: uppercase;
-    letter-spacing: 2px; color: #FDD25B;
+    letter-spacing: 2px; color: #DB6A27;
     font-weight: 700; margin-bottom: 16px;
 }
 .split-heading {
@@ -148,7 +148,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
     display: block;
 }
 .counter-col .counter-icon {
-    font-size: 2rem; color: #FDD25B;
+    font-size: 2rem; color: #DB6A27;
     display: block; margin-bottom: 14px;
 }
 .counter-divider {
@@ -165,7 +165,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 .step-wrap { text-align: center; padding: 10px; }
 .step-num {
     width: 64px; height: 64px; border-radius: 50%;
-    background: #FDD25B; color: #fff;
+    background: #DB6A27; color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 1.4rem; font-weight: 900;
     margin: 0 auto 20px;
@@ -181,22 +181,22 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 .value-item { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
 .value-icon {
     width: 46px; height: 46px; border-radius: 10px;
-    background: rgba(191,158,68,0.1);
+    background: rgba(219,106,39,0.1);
     display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; font-size: 1.1rem; color: #FDD25B;
+    flex-shrink: 0; font-size: 1.1rem; color: #DB6A27;
 }
 .value-item h6 { font-weight: 700; color: var(--dfa-primary); margin-bottom: 4px; }
 .value-item p  { font-size: .85rem; color: #777; margin: 0; line-height: 1.6; }
 
 /* ── CTA box ── */
 .cta-box {
-    background: linear-gradient(135deg, #FDD25B, #a0822f);
+    background: linear-gradient(135deg, #DB6A27, #B85C20);
     border-radius: 16px; padding: 48px 36px;
     color: #fff; text-align: center;
 }
 .cta-box h3 { font-weight: 900; margin-bottom: 14px; }
 .cta-box p  { opacity: .88; font-size: .95rem; margin-bottom: 24px; line-height: 1.7; }
-.cta-box .theme-btn { background: #fff; color: #FDD25B; border-color: #fff; display: block; text-align: center; }
+.cta-box .theme-btn { background: #fff; color: #DB6A27; border-color: #fff; display: block; text-align: center; }
 </style>
 </head>
 <body>
@@ -213,7 +213,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 <div class="form-back-drop"></div>
 <?php include 'includes/hidden-bar.php'; ?>
 
-<section class="page-title" style="background-image:url(<?= SITE_URL ?>/assets/slides/about.webp);">
+<section class="page-title has-bg-image" style="background-image:url(<?= SITE_URL ?>/assets/slides/about.webp);">
     <div class="anim-icons full-width"><span class="icon icon-bull-eye"></span><span class="icon icon-dotted-circle"></span></div>
     <div class="auto-container">
         <div class="title-outer">
@@ -384,10 +384,10 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
                 <h2 class="section-heading mb-4">What IKWA Top 50 Under 40 Stands For</h2>
                 <?php
                 $values = [
-                    ['fa-globe-africa', 'African Heritage',  'We celebrate the richness of African culture — traditions, beauty standards, fashion, and the diversity of Kenya\'s communities that make our women extraordinary.'],
-                    ['fa-crown',        'Pride',             'Every contestant carries pride in her identity, her roots, and her community. IKWA Top 50 Under 40 is a platform for women who are unapologetically themselves.'],
-                    ['fa-users',        'Diversity',         'From Nairobi to the Coast, from the Rift Valley to Nyanza — IKWA Top 50 Under 40 2026 brings together 20 women who represent the full spectrum of Kenya\'s beauty.'],
-                    ['fa-heart',        'Empowerment',       'Beyond the crown, we invest in the journeys of all contestants — building confidence, visibility, and opportunities for Kenyan women to shine on bigger stages.'],
+                    ['fa-trophy',       'Excellence',        'We hold the bar high — recognising only the most outstanding women whose impact, innovation, and results stand apart across Kenya\'s business landscape.'],
+                    ['fa-eye',          'Visibility',        'We shine a spotlight on brilliant women whose contributions to business, entrepreneurship, and leadership deserve to be seen, celebrated, and amplified.'],
+                    ['fa-handshake',    'Collaboration',     'IKWA creates a community of influence — connecting women leaders, investors, corporate partners, and entrepreneurs for strategic collaboration and growth.'],
+                    ['fa-chart-line',   'Impact & Growth',   'Beyond recognition, we drive real outcomes — mentorship, investment linkages, business opportunities, and networks that accelerate sustainable impact.'],
                 ];
                 foreach ($values as [$icon,$title,$desc]): ?>
                 <div class="value-item">
@@ -402,14 +402,14 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 
             <div class="col-lg-6 wow fadeInRight">
                 <div class="cta-box">
-                    <i class="fas fa-crown mb-4" style="font-size:3rem;opacity:.8;display:block;"></i>
-                    <h3>Vote for Your Favourite Contestant</h3>
-                    <p>Voting is open <strong>June 1–25, 2026</strong>. Vote bundles start from just KES 10. Every vote counts — help crown the next IKWA Top 50 Under 40!</p>
+                    <i class="fas fa-star mb-4" style="font-size:3rem;opacity:.8;display:block;"></i>
+                    <h3>Vote for Your Favourite Nominee</h3>
+                    <p>Public voting opens <strong>July 3–28, 2026</strong>. Vote bundles start from just KES 10. Every vote counts — help recognise Kenya's top women in business!</p>
                     <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two cta-box-btn" style="margin-bottom:10px;">
-                        <span class="btn-title">Vote Now →</span>
+                        <span class="btn-title">View Nominees &amp; Vote →</span>
                     </a>
                     <a href="<?= SITE_URL ?>/tickets" class="theme-btn btn-ghost" style="display:block;text-align:center;margin-top:10px;">
-                        <span class="btn-title">Get Grand Finale Tickets</span>
+                        <span class="btn-title">Get Gala Night Tickets</span>
                     </a>
                 </div>
             </div>

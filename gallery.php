@@ -127,7 +127,7 @@ $photos = $resp['photos'] ?? [];
 <div class="form-back-drop"></div>
 <?php include 'includes/hidden-bar.php'; ?>
 
-<section class="page-title has-bg-image" style="background-image:url(<?= SITE_URL ?>/assets/images/digitaly-fit-gallery/nairobi-event-view.png);">
+<section class="page-title has-bg-image" style="background-image:url(<?= SITE_URL ?>/assets/slides/kenya-breadcrump.webp);">
     <div class="anim-icons full-width"><span class="icon icon-bull-eye"></span><span class="icon icon-dotted-circle"></span></div>
     <div class="auto-container">
         <div class="title-outer">

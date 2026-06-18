@@ -20,10 +20,10 @@ if (!empty($galaEvent['start_date'])) {
 }
 
 if ($_htVotingOpens) {
-    $_htBar = 'IKWA Top 50 Under 40 Women in Business — Voting Opens ' . $_htVotingOpens;
+    $_htBar = 'Voting Opens ' . $_htVotingOpens;
     if ($_htGalaDate) $_htBar .= ' · Gala Night ' . $_htGalaDate;
 } else {
-    $_htBar = 'IKWA Top 50 Under 40 Women in Business 2026 — Voting Opens August 1, 2026';
+    $_htBar = 'Voting Opens July 3, 2026 · Gala Night October 10, 2026';
 }
 ?>
 <div class="header-top">

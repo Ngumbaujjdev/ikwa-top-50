@@ -303,7 +303,7 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 <?php include 'includes/hidden-bar.php'; ?>
 
 <!-- ── Page Title / Breadcrumb ───────────────────────────────────────────── -->
-<section class="page-title" style="background-color:var(--dfa-primary);">
+<section class="page-title" style="background-image:url(<?= SITE_URL ?>/assets/slides/kenya-breadcrump.webp);">
     <div class="auto-container">
         <div class="title-outer">
             <h1><?= htmlspecialchars($event['name']) ?></h1>
