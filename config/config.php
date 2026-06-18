@@ -3,10 +3,10 @@ ob_start();
 
 $_host   = $_SERVER['HTTP_HOST'] ?? '';
 $isLocal = str_contains($_host, 'localhost');
-$isLive  = str_contains($_host, 'ikwatop50.tuqiohub.africa');
+$isLive  = str_contains($_host, 'ikwatop50under40.tuqiohub.africa');
 
 // ─── Site ──────────────────────────────────────────────────────────────────
-define("SITE_URL",    $isLocal ? "http://localhost/ikwa-top-50" : "https://ikwatop50.tuqiohub.africa");
+define("SITE_URL",    $isLocal ? "http://localhost/ikwa-top-50" : "https://ikwatop50under40.tuqiohub.africa");
 define("SITE_NAME",   "IKWA Top 50 Under 40");
 define("ADMIN_EMAIL", "info@independentkenyawomenawards.com");
 define("SITE_PHONE",  "+254700795879");
@@ -21,7 +21,7 @@ define("SOCIAL_TIKTOK",    "https://www.tiktok.com/@independentkenyawomenawards"
 // ─── OG image ──────────────────────────────────────────────────────────────
 define("OG_IMAGE", $isLocal
     ? "http://localhost/ikwa-top-50/assets/images/og/ikwa-top50-og.webp"
-    : "https://ikwatop50.tuqiohub.africa/assets/images/og/ikwa-top50-og.webp");
+    : "https://ikwatop50under40.tuqiohub.africa/assets/images/og/ikwa-top50-og.webp");
 
 // ─── API ────────────────────────────────────────────────────────────────────
 define("API_BASE",          $isLocal ? "http://localhost:8000" : "https://tuqio.hekimaconsult.co.ke");
