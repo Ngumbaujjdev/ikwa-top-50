@@ -215,7 +215,7 @@ $_venueStr       = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? 
 
                         <h2 class="animate-2">Celebrating Kenya's <br>Most Powerful Women Under 40</h2>
 
-                        <div class="text animate-3">The Independent Kenya Women Awards honours the most dynamic women entrepreneurs, executives and leaders shaping Kenya's future across 28 award categories</div>
+                        <div class="text animate-3">28 award categories · Nominations open</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">View Nominees</span></a>
@@ -240,7 +240,7 @@ $_venueStr       = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? 
 
                         <h2 class="animate-2">Know a Woman <br>Changing the Game?</h2>
 
-                        <div class="text animate-3">Nominate a woman under 40 who is leading, innovating and inspiring across business, entrepreneurship, technology, creative arts and more — 28 categories, one champion</div>
+                        <div class="text animate-3">Business · Tech · Creative · Leadership & more</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominate" class="theme-btn btn-style-two"><span class="btn-title">Nominate Now</span></a>
@@ -265,7 +265,7 @@ $_venueStr       = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? 
 
                         <h2 class="animate-2">Your Vote Puts Her <br>on the Stage.</h2>
 
-                        <div class="text animate-3">Cast your votes from <?= htmlspecialchars($_votingOpensMon) ?> and join us at the IKWA Gala Night in <?= htmlspecialchars($_galaMon) ?> — an electrifying celebration of women who lead, build and inspire across Kenya</div>
+                        <div class="text animate-3">Gala Night · <?= htmlspecialchars($_galaDate ?? 'Aug 1, 2026') ?> · Swiss Lenana</div>
 
                         <div class="btn-box animate-5">
                             <?php if ($_nowPhase === 'voting'): ?>

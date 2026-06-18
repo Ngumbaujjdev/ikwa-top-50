@@ -1419,10 +1419,24 @@ window.showAllSidebarCats = function() {
     }
 })();
 
-// Sidebar pill click: scroll to the matching category pane
+// Sidebar pill click: activate pane + sync dropdown + scroll
 $(document).on('click', '[data-toggle="pill"]', function() {
     var target = $(this).data('target');
     if (!target) return;
+    var slug = target.replace('#cat-pane-', '');
+
+    // Manually activate (handles both Bootstrap 4 + 5 regardless of data-toggle support)
+    if (window._nomActivatePane) window._nomActivatePane(slug);
+
+    // Sync the category dropdown so it reflects the active pill
+    var $sel = $('#nom-cat-select');
+    if ($sel.length && $sel.val() !== slug) {
+        $sel.val(slug);
+        if ($.fn.select2 && $sel.hasClass('select2-hidden-accessible')) {
+            $sel.trigger('change.select2');
+        }
+    }
+
     setTimeout(function() {
         var $pane = $(target);
         if ($pane.length) {
