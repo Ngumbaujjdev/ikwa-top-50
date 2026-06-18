@@ -18,6 +18,7 @@ if ($eventSlug) {
     $event = $resp['event'] ?? null;
 }
 
+$catSlugFound = '';
 if ($isSuccess && $eventSlug && $nomineeSlug) {
     $nomResp = tuqio_api('/api/public/events/' . urlencode($eventSlug) . '/nominees');
     foreach ($nomResp['categories'] ?? [] as $cat) {
@@ -25,13 +26,15 @@ if ($isSuccess && $eventSlug && $nomineeSlug) {
             if (($n['slug'] ?? '') === $nomineeSlug) {
                 $nominee = $n;
                 $nominee['category_name'] = $cat['name'] ?? '';
+                $catSlugFound = $cat['slug'] ?? '';
                 break 2;
             }
         }
     }
 }
 
-$nomineesUrl  = SITE_URL . '/nominees' . ($eventSlug ? '?event=' . urlencode($eventSlug) : '');
+$nomineesUrl     = SITE_URL . '/nominees' . ($eventSlug ? '?event=' . urlencode($eventSlug) : '');
+$competitorsUrl  = SITE_URL . '/category-nominees?event=' . urlencode($eventSlug) . ($catSlugFound ? '&category=' . urlencode($catSlugFound) : '') . ($nomineeSlug ? '&highlight=' . urlencode($nomineeSlug) : '');
 $voteAgainUrl = SITE_URL . '/vote-bundle' . ($eventSlug ? '?event=' . urlencode($eventSlug) : '');
 if ($nominee && !empty($nominee['id'])) {
     $voteAgainUrl .= '&nominee=' . (int)$nominee['id'];
@@ -200,6 +203,11 @@ if ($nominee && !empty($nominee['id'])) {
                     <a href="<?= htmlspecialchars($nomineesUrl) ?>" class="ab ab-primary">
                         <i class="fas fa-chart-bar" style="margin-right:8px;"></i>View Live Vote Counts
                     </a>
+                    <?php if ($catSlugFound): ?>
+                    <a href="<?= htmlspecialchars($competitorsUrl) ?>" class="ab" style="background:linear-gradient(135deg,var(--dfa-gold),#a0601a);color:#fff;">
+                        <i class="fas fa-users" style="margin-right:8px;"></i>View Competitors
+                    </a>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars($voteAgainUrl) ?>" class="ab ab-navy">
                         <i class="fas fa-vote-yea" style="margin-right:8px;"></i>Vote Again<?= $nominee ? ' for ' . htmlspecialchars($nominee['name']) : '' ?>
                     </a>
