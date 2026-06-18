@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barakaawards.tuqiohub.africa/sitemap.xml
