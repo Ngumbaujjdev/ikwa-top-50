@@ -155,17 +155,22 @@ i.fa, i.fas, i.fab, i.far {
 
 /* ── Sidebar active category ── */
 .cat-nav .nav-link.active {
-    background: var(--dfa-gold);
-    border-color: var(--dfa-gold);
+    background: var(--dfa-primary);
+    border-color: var(--dfa-primary);
+    color: #fff !important;
+}
+.cat-nav .nav-link.active .count-badge {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
 }
 .cat-nav .nav-link:hover:not(.active) {
-    background: #fff0f0;
-    border-color: var(--dfa-gold);
-    color: var(--dfa-gold);
+    background: rgba(55,19,17,0.06);
+    border-color: var(--dfa-primary);
+    color: var(--dfa-primary);
 }
 .cat-nav .nav-link .count-badge {
-    background: rgba(253,210,91,0.12);
-    color: var(--dfa-gold);
+    background: rgba(55,19,17,0.08);
+    color: var(--dfa-primary);
 }
 
 /* ── Footer ── */
@@ -218,9 +223,33 @@ i.fa, i.fas, i.fab, i.far {
 }
 
 /* ── Slide background images ── */
+.slide-bg-1,
+.slide-bg-2,
+.slide-bg-3 {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
 .slide-bg-1 { background-image: url("../slides/slide-1.webp"); }
 .slide-bg-2 { background-image: url("../slides/slide-2.webp"); }
 .slide-bg-3 { background-image: url("../slides/slide-3.webp"); }
+
+/* ── Header top: single line on mobile — hide email/phone ── */
+@media only screen and (max-width: 991px) {
+    .header-top .contact-list-two li:not(:first-child) { display: none !important; }
+    .header-top .contact-list-two { overflow: hidden; white-space: nowrap; }
+    .header-top .contact-list-two li:first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ── Sidebar group heading color ── */
+.cat-nav-group-label,
+.nominees-sidebar .group-label,
+.cat-nav .group-heading {
+    color: var(--dfa-primary) !important;
+}
+
+/* ── Events nav dropdown: Featured label ── */
+.mega-menu .featured-label { color: var(--dfa-primary) !important; }
 
 /* ── Slide 1: radial gradient overlay (gold centre → black, mirrors mema) ── */
 .slide-bg-1:before {

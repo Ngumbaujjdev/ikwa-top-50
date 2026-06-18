@@ -22,6 +22,25 @@ $_navFeatured = array_filter($_navEvents, fn($e) => !empty($e['is_featured']) &&
 $_navUpcoming = array_filter($_navEvents, fn($e) => ($e['start_date'] ?? '') >= $_navToday && empty($e['is_featured']));
 $_navFeatured = array_slice(array_values($_navFeatured), 0, 3);
 $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
+
+// Active nav detection
+$_navUri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+$_navUri = rtrim(str_replace(rtrim(parse_url(SITE_URL, PHP_URL_PATH) ?? '', '/'), '', $_navUri), '/') ?: '/';
+function _navActive(string $path, string $uri): string {
+    if ($path === '/') return $uri === '/' ? 'current' : '';
+    return str_starts_with($uri, $path) ? 'current' : '';
+}
+
+// Phase-aware nav CTA
+$_navNowTs = time();
+$_navVOpen = isset($_vO) ? $_vO : 0;
+$_navVClose = isset($_vC) ? $_vC : 0;
+$_navPhase = 'pre_voting';
+if ($_navVOpen > 0 && $_navNowTs >= $_navVOpen && ($_navVClose === 0 || $_navNowTs <= $_navVClose)) {
+    $_navPhase = 'voting';
+} elseif ($_navVClose > 0 && $_navNowTs > $_navVClose) {
+    $_navPhase = 'post_voting';
+}
 ?>
 <div class="header-lower">
     <div class="auto-container">
@@ -52,7 +71,7 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
                     <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                         <ul class="navigation clearfix">
 
-                            <li class="current"><a href="<?php echo SITE_URL; ?>/">Home</a></li>
+                            <li class="<?php echo _navActive('/', $_navUri); ?>"><a href="<?php echo SITE_URL; ?>/">Home</a></li>
 
                             <li class="dropdown has-mega-menu"><a href="<?php echo SITE_URL; ?>/events">Events</a>
                                 <div class="mega-menu" style="min-width:560px;padding:24px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.12);border-top:3px solid var(--dfa-gold);">
@@ -123,15 +142,15 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
                                 </div>
                             </li>
 
-                            <li><a href="<?php echo SITE_URL; ?>/nominees">Nominees</a></li>
+                            <li class="<?php echo _navActive('/nominees', $_navUri); ?>"><a href="<?php echo SITE_URL; ?>/nominees">Nominees</a></li>
 
-                            <li><a href="<?php echo SITE_URL; ?>/tickets">Tickets</a></li>
+                            <li class="<?php echo _navActive('/tickets', $_navUri); ?>"><a href="<?php echo SITE_URL; ?>/tickets">Tickets</a></li>
 
-                            <li><a href="<?php echo SITE_URL; ?>/gallery">Gallery</a></li>
+                            <li class="<?php echo _navActive('/gallery', $_navUri); ?>"><a href="<?php echo SITE_URL; ?>/gallery">Gallery</a></li>
 
-                            <li><a href="<?php echo SITE_URL; ?>/blog">Blog</a></li>
+                            <li class="<?php echo _navActive('/blog', $_navUri); ?>"><a href="<?php echo SITE_URL; ?>/blog">Blog</a></li>
 
-                            <li class="dropdown"><a href="#">About</a>
+                            <li class="dropdown <?php echo _navActive('/about', $_navUri) ?: _navActive('/faq', $_navUri) ?: _navActive('/contact', $_navUri); ?>"><a href="#">About</a>
                                 <ul>
                                     <li><a href="<?php echo SITE_URL; ?>/about">About IKWA Top 50 Under 40 Women in Business</a></li>
                                     <li><a href="<?php echo SITE_URL; ?>/faq">FAQ</a></li>
@@ -148,11 +167,19 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
                         <span class="icon fa fa-search"></span>
                     </div>
                     <div class="btn-box">
-                        <a href="<?php echo SITE_URL; ?>/nominees"
-                           class="theme-btn btn-style-one"
-                           style="background:var(--dfa-gold);border-color:var(--dfa-gold);color:#fff;">
+                        <?php if ($_navPhase === 'voting'): ?>
+                        <a href="<?php echo SITE_URL; ?>/nominees" class="theme-btn btn-style-one">
                             <span class="btn-title">Vote Now <i class="fa fa-arrow-right"></i></span>
                         </a>
+                        <?php elseif ($_navPhase === 'post_voting'): ?>
+                        <a href="<?php echo SITE_URL; ?>/tickets" class="theme-btn btn-style-one">
+                            <span class="btn-title">Get Tickets <i class="fa fa-arrow-right"></i></span>
+                        </a>
+                        <?php else: ?>
+                        <a href="<?php echo SITE_URL; ?>/nominate" class="theme-btn btn-style-one">
+                            <span class="btn-title">Nominate Now <i class="fa fa-arrow-right"></i></span>
+                        </a>
+                        <?php endif; ?>
                     </div>
                     <button class="nav-toggler"><i class="flaticon flaticon-menu-2"></i></button>
                 </div>

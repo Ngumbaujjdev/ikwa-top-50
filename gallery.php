@@ -131,7 +131,7 @@ $photos = $resp['photos'] ?? [];
     <div class="anim-icons full-width"><span class="icon icon-bull-eye"></span><span class="icon icon-dotted-circle"></span></div>
     <div class="auto-container">
         <div class="title-outer">
-            <h1>Baraka Gallery</h1>
+            <h1>IKWA Top 50 Gallery</h1>
             <ul class="page-breadcrumb">
                 <li><a href="<?= SITE_URL ?>">Home</a></li>
                 <li>Gallery</li>

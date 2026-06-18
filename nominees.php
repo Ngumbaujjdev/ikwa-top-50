@@ -43,7 +43,7 @@ if (empty($sidebarGroups) && !empty($categories)) {
     $sidebarGroups['__root__'] = $categories;
 }
 
-$initialsColors = ['#FDD25B', BRAND_PRIMARY, '#3D0608', '#6c757d'];
+$initialsColors = ['#DB6A27', BRAND_PRIMARY, '#3D0608', '#6c757d'];
 $globalIdx = 0;
 ?>
 <!DOCTYPE html>
@@ -155,7 +155,7 @@ $globalIdx = 0;
 
                 <?php if (empty($categories)): ?>
                 <div class="text-center" style="padding:80px 0;">
-                    <i class="fas fa-users" style="font-size:3rem;color:#FDD25B;opacity:.3;"></i>
+                    <i class="fas fa-users" style="font-size:3rem;color:#DB6A27;opacity:.3;"></i>
                     <h4 style="margin-top:20px;">Nominees Announced Soon</h4>
                     <p class="text-muted">Finalists for <?= htmlspecialchars($eventName) ?> have not been published yet. Check back soon.</p>
                 </div>
@@ -322,7 +322,7 @@ $globalIdx = 0;
                                         <?php endif; ?>
                                         <a href="<?= SITE_URL ?>/nominee?slug=<?= urlencode($candidate['slug'] ?? '') ?>&event=<?= urlencode($activeSlug) ?>"
                                            onclick="event.stopPropagation();"
-                                           style="font-size:.76rem;color:#FDD25B;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:6px;">
+                                           style="font-size:.76rem;color:#DB6A27;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:6px;">
                                             View Profile &rarr;
                                         </a>
                                     </div>
@@ -401,7 +401,7 @@ $globalIdx = 0;
                             <button id="sidebarShowMore" onclick="sidebarShowAllGroups(this)" style="
                                 width:100%; margin-top:10px; padding:9px 0; background:none;
                                 border:1px dashed rgba(190,155,63,.4); border-radius:8px;
-                                color:#FDD25B; font-size:.8rem; font-weight:700; cursor:pointer;
+                                color:#DB6A27; font-size:.8rem; font-weight:700; cursor:pointer;
                                 letter-spacing:.4px; transition:all .2s;">
                                 <i class="fas fa-chevron-down" style="margin-right:5px;font-size:.7rem;"></i>
                                 Show <?= $firstBatch ?> More <span style="opacity:.55;font-weight:500;">(<?= $hiddenCount ?> remaining)</span>
@@ -425,7 +425,7 @@ $globalIdx = 0;
                         <div style="margin-top:16px;">
                             <a href="<?= htmlspecialchars($voteBundleUrl) ?>"
                                class="theme-btn btn-style-two"
-                               style="background:#fff;color:#FDD25B;border-color:#fff;font-size:.82rem;width:100%;text-align:center;display:block;border:2px solid #fff;">
+                               style="background:#fff;color:#DB6A27;border-color:#fff;font-size:.82rem;width:100%;text-align:center;display:block;border:2px solid #fff;">
                                 <span class="btn-title"><i class="fas fa-vote-yea me-1"></i> Cast Your Votes</span>
                             </a>
                         </div>
@@ -445,26 +445,26 @@ $globalIdx = 0;
                         <div class="widget-content">
                             <ul style="list-style:none;padding:0;margin:0;">
                                 <li style="border-bottom:1px solid #f0f0f0;">
-                                    <a href="<?= SITE_URL ?>/events" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#FDD25B'" onmouseout="this.style.color='#333'">
-                                        <i class="fa fa-calendar-alt" style="color:#FDD25B;width:18px;text-align:center;flex-shrink:0;"></i>
+                                    <a href="<?= SITE_URL ?>/events" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#DB6A27'" onmouseout="this.style.color='#333'">
+                                        <i class="fa fa-calendar-alt" style="color:#DB6A27;width:18px;text-align:center;flex-shrink:0;"></i>
                                         All Events
                                     </a>
                                 </li>
                                 <li style="border-bottom:1px solid #f0f0f0;">
-                                    <a href="<?= SITE_URL ?>/polls" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#FDD25B'" onmouseout="this.style.color='#333'">
-                                        <i class="fa fa-poll" style="color:#FDD25B;width:18px;text-align:center;flex-shrink:0;"></i>
+                                    <a href="<?= SITE_URL ?>/polls" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#DB6A27'" onmouseout="this.style.color='#333'">
+                                        <i class="fa fa-poll" style="color:#DB6A27;width:18px;text-align:center;flex-shrink:0;"></i>
                                         Live Polls
                                     </a>
                                 </li>
                                 <li style="border-bottom:1px solid #f0f0f0;">
-                                    <a href="<?= SITE_URL ?>/gallery" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#FDD25B'" onmouseout="this.style.color='#333'">
-                                        <i class="fa fa-images" style="color:#FDD25B;width:18px;text-align:center;flex-shrink:0;"></i>
+                                    <a href="<?= SITE_URL ?>/gallery" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#DB6A27'" onmouseout="this.style.color='#333'">
+                                        <i class="fa fa-images" style="color:#DB6A27;width:18px;text-align:center;flex-shrink:0;"></i>
                                         Gallery
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="<?= SITE_URL ?>/blog" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#FDD25B'" onmouseout="this.style.color='#333'">
-                                        <i class="fa fa-newspaper" style="color:#FDD25B;width:18px;text-align:center;flex-shrink:0;"></i>
+                                    <a href="<?= SITE_URL ?>/blog" style="display:flex;align-items:center;gap:10px;padding:10px 0;color:#333;text-decoration:none;font-size:.9rem;font-weight:500;" onmouseover="this.style.color='#DB6A27'" onmouseout="this.style.color='#333'">
+                                        <i class="fa fa-newspaper" style="color:#DB6A27;width:18px;text-align:center;flex-shrink:0;"></i>
                                         Blog
                                     </a>
                                 </li>
@@ -506,7 +506,7 @@ $globalIdx = 0;
                     <div id="modal-winner-badge" style="display:none;font-size:.72rem;background:#f59e0b;color:#fff;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:6px;">
                         <i class="fas fa-trophy"></i> <span id="modal-winner-label">Winner</span>
                     </div>
-                    <div id="modal-title" style="font-size:.9rem;color:#FDD25B;font-weight:700;margin-bottom:6px;"></div>
+                    <div id="modal-title" style="font-size:.9rem;color:#DB6A27;font-weight:700;margin-bottom:6px;"></div>
                     <div id="modal-code-wrap" style="display:none;margin-bottom:6px;">
                         <span style="font-size:.7rem;color:#999;text-transform:uppercase;letter-spacing:.5px;">Code</span><br>
                         <span id="modal-code" style="font-family:monospace;font-size:.9rem;font-weight:700;color:var(--dfa-primary);background:#f0eeff;padding:2px 8px;border-radius:5px;"></span>
@@ -542,7 +542,7 @@ $globalIdx = 0;
             <!-- Video -->
             <div id="modal-video-wrap" style="display:none;margin-bottom:14px;">
                 <a id="modal-video" href="#" target="_blank" rel="noopener"
-                   style="display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:#FDD25B;font-weight:600;text-decoration:none;">
+                   style="display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:#DB6A27;font-weight:600;text-decoration:none;">
                     <i class="fas fa-play-circle" style="font-size:1rem;"></i> Watch Video
                 </a>
             </div>
@@ -565,7 +565,7 @@ $globalIdx = 0;
             <div style="color:#aaa;font-style:italic;font-size:.88rem;text-align:center;">Voting is not currently open.</div>
             <?php endif; ?>
             <a id="modal-profile-link" href="#"
-               style="font-size:.82rem;color:#FDD25B;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:10px;">
+               style="font-size:.82rem;color:#DB6A27;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:10px;">
                 View Full Profile &rarr;
             </a>
         </div>
@@ -722,7 +722,7 @@ $_nomConfigJson = htmlspecialchars(json_encode([
     var IS_VOTING_OPEN     = <?= $isVotingOpen ? 'true' : 'false' ?>;
     var VOTE_BUNDLE_URL    = '<?= htmlspecialchars($voteBundleUrl) ?>';
     var NOMINEE_PROFILE_URL = '<?= SITE_URL ?>/nominee';
-    var COLORS          = ['#FDD25B', '<?= BRAND_PRIMARY ?>', '#3D0608', '#6c757d'];
+    var COLORS          = ['#DB6A27', '<?= BRAND_PRIMARY ?>', '#3D0608', '#6c757d'];
     var cardColorIdx    = <?= $globalIdx ?>; // continue from PHP-rendered count
 
     function esc(s) {
@@ -757,7 +757,7 @@ $_nomConfigJson = htmlspecialchars(json_encode([
             var desc     = c.description || '';
             var descT    = desc.length > 60 ? desc.substring(0, 60) + '…' : desc;
             var descHtml = descT ? '<div class="nominee-location"><i class="fa fa-info-circle"></i> ' + esc(descT) + '</div>' : '';
-            var profileLink = '<a href="' + esc(NOMINEE_PROFILE_URL + '?slug=' + encodeURIComponent(c.slug || '') + '&event=' + encodeURIComponent(EVENT_SLUG)) + '" onclick="event.stopPropagation();" style="font-size:.76rem;color:#FDD25B;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:6px;">View Profile &rarr;</a>';
+            var profileLink = '<a href="' + esc(NOMINEE_PROFILE_URL + '?slug=' + encodeURIComponent(c.slug || '') + '&event=' + encodeURIComponent(EVENT_SLUG)) + '" onclick="event.stopPropagation();" style="font-size:.76rem;color:#DB6A27;font-weight:600;text-decoration:none;display:block;text-align:center;margin-top:6px;">View Profile &rarr;</a>';
             var voteHtml = IS_VOTING_OPEN
                 ? '<div class="nom-vote-btn-wrap"><a class="nom-vote-btn" href="' + esc(VOTE_BUNDLE_URL + '&nominee=' + (c.id || 0) + '&nominee_slug=' + encodeURIComponent(c.slug || '')) + '" onclick="event.stopPropagation();"><i class="fas fa-bolt"></i> Vote Now</a></div>'
                 : '<span style="font-size:.78rem;color:#ccc;font-style:italic;display:block;text-align:center;padding:8px 0;">Voting not open</span>';

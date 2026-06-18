@@ -6,7 +6,7 @@ $galaEvent      = $galaAbout;   // share with header-top
 $aboutSponsors  = $galaAbout['sponsors'] ?? [];
 $_galaMon       = !empty($galaAbout['start_date'])      ? date('F Y',    strtotime($galaAbout['start_date']))      : 'October 2026';
 $_galaDate      = !empty($galaAbout['start_date'])      ? date('d M Y',  strtotime($galaAbout['start_date']))      : null;
-$_votingOpensMon= !empty($galaAbout['voting_opens_at']) ? date('F Y',    strtotime($galaAbout['voting_opens_at'])) : 'August 2026';
+$_votingOpensMon= !empty($galaAbout['voting_opens_at']) ? date('F Y',    strtotime($galaAbout['voting_opens_at'])) : 'July 2026';
 $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '', $galaAbout['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
 ?>
 <!DOCTYPE html>
@@ -252,7 +252,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
         </div>
         <div class="row">
             <div class="col-md-6 wow fadeInLeft">
-                <div style="background:#fff;border-left:4px solid var(--dfa-gold);padding:36px;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.06);height:100%;">
+                <div style="background:#fff;padding:36px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.07);height:100%;">
                     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
                         <div style="width:48px;height:48px;border-radius:50%;background:var(--dfa-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="fas fa-eye" style="color:#fff;font-size:20px;"></i>
@@ -263,7 +263,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight" data-wow-delay="0.1s">
-                <div style="background:#fff;border-left:4px solid var(--dfa-primary);padding:36px;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.06);height:100%;">
+                <div style="background:#fff;padding:36px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.07);height:100%;">
                     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
                         <div style="width:48px;height:48px;border-radius:50%;background:var(--dfa-gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                             <i class="fas fa-bullseye" style="color:#fff;font-size:20px;"></i>

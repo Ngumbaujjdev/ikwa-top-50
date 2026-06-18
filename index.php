@@ -89,11 +89,27 @@ foreach ($_allDfaEvs as $_ev) {
 }
 $_barakaEventsJson = json_encode($barakaEventsData);
 
-// Spotlight phase helpers (used by section 2)
+// Spotlight phase helpers (used throughout)
 $_galaPhase  = $galaEvent['current_phase'] ?? '';
 $_vI         = !empty($galaEvent['voting_is_open']);
 $_vO         = !empty($galaEvent['voting_opens_at'])  ? strtotime($galaEvent['voting_opens_at'])  : 0;
 $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['voting_closes_at']) : 0;
+
+// Phase determination — used by slide 3 CTAs and modal
+$_now      = time();
+$_nowPhase = 'pre_voting';
+if ($_vO > 0 && $_now >= $_vO && ($_vC === 0 || $_now <= $_vC)) {
+    $_nowPhase = 'voting';
+} elseif ($_vC > 0 && $_now > $_vC) {
+    $_nowPhase = 'post_voting';
+}
+
+// Date helpers — MUST be defined before HTML output (used by slide 3 at line ~248)
+$_galaDate       = !empty($galaEvent['start_date'])      ? date('d M Y', strtotime($galaEvent['start_date']))      : null;
+$_galaMon        = !empty($galaEvent['start_date'])      ? date('F Y',   strtotime($galaEvent['start_date']))      : 'October 2026';
+$_votingOpensFmt = !empty($galaEvent['voting_opens_at']) ? date('F j, Y',strtotime($galaEvent['voting_opens_at'])) : 'July 3, 2026';
+$_votingOpensMon = !empty($galaEvent['voting_opens_at']) ? date('F Y',   strtotime($galaEvent['voting_opens_at'])) : 'July 2026';
+$_venueStr       = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? '', $galaEvent['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -102,7 +118,7 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
 <!-- SEO -->
 <title>IKWA Top 50 Under 40 Women in Business 2026 | Independent Kenya Women Awards</title>
-<meta name="description" content="IKWA Top 50 Under 40 recognises Kenya's most inspiring women entrepreneurs, executives and leaders under 40 years old. Vote for your champion, explore 28 award categories, and celebrate women shaping Kenya's business future. Voting opens August 2026.">
+<meta name="description" content="IKWA Top 50 Under 40 recognises Kenya's most inspiring women entrepreneurs, executives and leaders under 40 years old. Vote for your champion, explore 28 award categories, and celebrate women shaping Kenya's business future. Voting opens July 3, 2026.">
 <meta name="keywords" content="IKWA Top 50 Under 40, independent Kenya women awards, women in business Kenya, top women entrepreneurs Kenya, women under 40 awards Kenya, best female CEO Kenya, women business leaders Nairobi, Kenya women awards 2026, women awards gala Nairobi, vote for women in business, IKWA awards 2026, women excellence awards East Africa">
 <meta name="author" content="Independent Kenya Women Awards">
 <meta name="robots" content="index, follow">
@@ -121,14 +137,14 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/">
-<meta property="og:description" content="Recognising Kenya's most inspiring women under 40 across business, entrepreneurship, innovation and leadership. Vote now — Voting opens August 2026.">
+<meta property="og:description" content="Recognising Kenya's most inspiring women under 40 across business, entrepreneurship, innovation and leadership. Vote now — Voting opens July 3, 2026.">
 <meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ikwaawards">
 <meta name="twitter:title" content="IKWA Top 50 Under 40 Women in Business 2026">
-<meta name="twitter:description" content="Vote for Kenya's most inspiring women entrepreneurs and leaders under 40. IKWA Top 50 Under 40 — Voting opens August 2026.">
+<meta name="twitter:description" content="Vote for Kenya's most inspiring women entrepreneurs and leaders under 40. IKWA Top 50 Under 40 — Voting opens July 3, 2026.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -142,7 +158,7 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
 <!-- JSON-LD: WebSite -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"IKWA Top 50 Under 40 Women in Business","url":"<?= SITE_URL ?>","description":"Recognising Kenya's most inspiring women entrepreneurs and leaders under 40 across 28 award categories. Voting opens August 2026.","potentialAction":{"@type":"SearchAction","target":"<?= SITE_URL ?>/events?q={search_term_string}","query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"IKWA Top 50 Under 40 Women in Business","url":"<?= SITE_URL ?>","description":"Recognising Kenya's most inspiring women entrepreneurs and leaders under 40 across 28 award categories. Voting opens July 3, 2026.","potentialAction":{"@type":"SearchAction","target":"<?= SITE_URL ?>/events?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
 
 <!-- JSON-LD: ImageObject -->
@@ -252,8 +268,15 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
                         <div class="text animate-3">Cast your votes from <?= htmlspecialchars($_votingOpensMon) ?> and join us at the IKWA Gala Night in <?= htmlspecialchars($_galaMon) ?> — an electrifying celebration of women who lead, build and inspire across Kenya</div>
 
                         <div class="btn-box animate-5">
-                            <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">Vote Now</span></a>
-                            <a href="<?= SITE_URL ?>/tickets" class="theme-btn btn-style-one"><span class="btn-title">Get Tickets</span></a>
+                            <?php if ($_nowPhase === 'voting'): ?>
+                            <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">Vote Now →</span></a>
+                            <a href="<?= SITE_URL ?>/tickets"  class="theme-btn btn-style-one"><span class="btn-title">Get Tickets</span></a>
+                            <?php elseif ($_nowPhase === 'post_voting'): ?>
+                            <a href="<?= SITE_URL ?>/tickets"  class="theme-btn btn-style-one"><span class="btn-title">Get Gala Tickets</span></a>
+                            <?php else: ?>
+                            <a href="<?= SITE_URL ?>/nominate" class="theme-btn btn-style-two"><span class="btn-title">Nominate Now →</span></a>
+                            <a href="<?= SITE_URL ?>/tickets"  class="theme-btn btn-style-one"><span class="btn-title">Get Tickets</span></a>
+                            <?php endif; ?>
                         </div>
 
                     </div>
@@ -276,13 +299,8 @@ $_galaBanner  = !empty($galaEvent['banner_image'])
               : (!empty($galaEvent['thumbnail_image'])
                   ? (str_starts_with($galaEvent['thumbnail_image'], 'http') ? $galaEvent['thumbnail_image'] : API_STORAGE . $galaEvent['thumbnail_image'])
                   : '');
-$_galaDate      = !empty($galaEvent['start_date'])       ? date('d M Y', strtotime($galaEvent['start_date']))       : null;
-$_galaMon       = !empty($galaEvent['start_date'])       ? date('F Y',   strtotime($galaEvent['start_date']))       : 'October 2026';
-$_votingOpensFmt= !empty($galaEvent['voting_opens_at'])  ? date('F j, Y',strtotime($galaEvent['voting_opens_at']))  : 'August 1, 2026';
-$_votingOpensMon= !empty($galaEvent['voting_opens_at'])  ? date('F Y',   strtotime($galaEvent['voting_opens_at']))  : 'August 2026';
 $_phaseLabels   = ['voting'=>'Voting Open','on_sale'=>'Tickets On Sale','nomination'=>'Nominations Open','upcoming'=>'Coming Soon'];
 $_phaseLabel    = $_phaseLabels[$_galaPhase] ?? 'Coming Soon';
-$_venueStr      = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? '', $galaEvent['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
 // Ticket helpers
 $__ftk     = array_filter($ticketTypes, fn($t)=>!empty($t['sale_starts_at']) && strtotime($t['sale_starts_at'])>time());
 usort($__ftk, fn($a,$b)=>strtotime($a['sale_starts_at'])<=>strtotime($b['sale_starts_at']));
@@ -317,14 +335,14 @@ $_spotCatCount = count($allCategories);
                     <?php endif; ?>
                     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,transparent 55%);"></div>
                     <div style="position:absolute;bottom:20px;left:20px;">
-                        <div style="background:#FDD25B;color:#fff;font-size:.75rem;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:inline-block;"><?= htmlspecialchars($_phaseLabel) ?></div>
+                        <div style="background:#DB6A27;color:#fff;font-size:.75rem;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:inline-block;"><?= htmlspecialchars($_phaseLabel) ?></div>
                         <?php if ($_galaDate): ?>
                         <div style="color:#fff;font-size:1.05rem;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.5);">
-                            <i class="fas fa-calendar-alt" style="color:#FDD25B;margin-right:6px;"></i><?= $_galaDate ?>
+                            <i class="fas fa-calendar-alt" style="color:#DB6A27;margin-right:6px;"></i><?= $_galaDate ?>
                         </div>
                         <?php endif; ?>
                         <div style="color:rgba(255,255,255,0.85);font-size:.9rem;">
-                            <i class="fas fa-map-marker-alt" style="color:#FDD25B;margin-right:6px;"></i><?= htmlspecialchars($_venueStr) ?>
+                            <i class="fas fa-map-marker-alt" style="color:#DB6A27;margin-right:6px;"></i><?= htmlspecialchars($_venueStr) ?>
                         </div>
                     </div>
                 </div>
@@ -332,45 +350,45 @@ $_spotCatCount = count($allCategories);
             <!-- Right: Event Details -->
             <div class="col-lg-6 col-md-12 wow fadeInRight" style="padding-left:40px;margin-bottom:30px;">
                 <?php if ($_venueStr || $_galaDate): ?>
-                <span class="sub-title" style="font-size:.78rem;color:#FDD25B;font-weight:700;text-transform:uppercase;letter-spacing:2px;"><?= htmlspecialchars(implode(' · ', array_filter([$_venueStr, $_galaDate]))) ?></span>
+                <span class="sub-title" style="font-size:.78rem;color:#DB6A27;font-weight:700;text-transform:uppercase;letter-spacing:2px;"><?= htmlspecialchars(implode(' · ', array_filter([$_venueStr, $_galaDate]))) ?></span>
                 <?php endif; ?>
                 <h3 style="font-size:2rem;font-weight:800;color:var(--dfa-primary);margin:10px 0;"><?= htmlspecialchars($galaEvent['name'] ?? 'IKWA Top 50 Under 40') ?></h3>
                 <?php if (!empty($galaEvent['tagline'])): ?>
-                <p style="font-size:1.05rem;color:#FDD25B;font-style:italic;margin-bottom:14px;"><?= htmlspecialchars($galaEvent['tagline']) ?></p>
+                <p style="font-size:1.05rem;color:#DB6A27;font-style:italic;margin-bottom:14px;"><?= htmlspecialchars($galaEvent['tagline']) ?></p>
                 <?php endif; ?>
                 <p style="color:#555;line-height:1.8;margin-bottom:20px;"><?= htmlspecialchars(mb_substr($galaEvent['short_description'] ?? 'An extraordinary evening celebrating cultural and entertainment excellence in Kenya.', 0, 220)) ?>...</p>
                 <!-- Info badges -->
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
                     <?php if ($_spotCatCount > 0): ?>
-                    <span style="background:#f5f5f5;color:var(--dfa-primary);border:1px solid #e0e0e0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-trophy" style="color:#FDD25B;margin-right:5px;"></i><?= $_spotCatCount ?> Categories</span>
+                    <span style="background:#f5f5f5;color:var(--dfa-primary);border:1px solid #e0e0e0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-trophy" style="color:#DB6A27;margin-right:5px;"></i><?= $_spotCatCount ?> Categories</span>
                     <?php endif; ?>
                     <?php if ($_venueStr): ?>
-                    <span style="background:#f5f5f5;color:var(--dfa-primary);border:1px solid #e0e0e0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-map-marker-alt" style="color:#FDD25B;margin-right:5px;"></i><?= htmlspecialchars($galaEvent['venue_city'] ?? 'Nairobi') ?>, Kenya</span>
+                    <span style="background:#f5f5f5;color:var(--dfa-primary);border:1px solid #e0e0e0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-map-marker-alt" style="color:#DB6A27;margin-right:5px;"></i><?= htmlspecialchars($galaEvent['venue_city'] ?? 'Nairobi') ?>, Kenya</span>
                     <?php endif; ?>
                     <?php if ($__hasTkt): ?>
-                    <span style="background:#fdf8ee;color:#7a6020;border:1px solid #e8d8a0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-ticket-alt" style="color:#FDD25B;margin-right:5px;"></i>Tickets Available</span>
+                    <span style="background:#fdf8ee;color:#7a6020;border:1px solid #e8d8a0;font-size:.78rem;padding:4px 14px;border-radius:20px;font-weight:600;"><i class="fas fa-ticket-alt" style="color:#DB6A27;margin-right:5px;"></i>Tickets Available</span>
                     <?php endif; ?>
                 </div>
                 <!-- Key dates -->
                 <div style="margin-bottom:20px;display:flex;flex-direction:column;gap:6px;">
                     <?php if ($__hasTkt): ?>
-                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-ticket-alt" style="color:#FDD25B;width:18px;"></i> <strong>Tickets:</strong> On sale now</div>
+                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-ticket-alt" style="color:#DB6A27;width:18px;"></i> <strong>Tickets:</strong> On sale now</div>
                     <?php elseif ($__nextTkt): ?>
-                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-ticket-alt" style="color:#FDD25B;width:18px;"></i> <strong>Tickets on sale:</strong> <?= date('d M Y', strtotime($__nextTkt['sale_starts_at'])) ?></div>
+                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-ticket-alt" style="color:#DB6A27;width:18px;"></i> <strong>Tickets on sale:</strong> <?= date('d M Y', strtotime($__nextTkt['sale_starts_at'])) ?></div>
                     <?php endif; ?>
                     <?php if ($_vI): ?>
-                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-vote-yea" style="color:#FDD25B;width:18px;"></i> <strong>Voting:</strong> Open now<?= $_vC ? ' — closes '.date('d M Y',$_vC) : '' ?></div>
+                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-vote-yea" style="color:#DB6A27;width:18px;"></i> <strong>Voting:</strong> Open now<?= $_vC ? ' — closes '.date('d M Y',$_vC) : '' ?></div>
                     <?php elseif ($_vO): ?>
-                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-vote-yea" style="color:#FDD25B;width:18px;"></i> <strong>Voting opens:</strong> <?= date('d M Y',$_vO) ?><?= $_vC ? ' — closes '.date('d M Y',$_vC) : '' ?></div>
+                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-vote-yea" style="color:#DB6A27;width:18px;"></i> <strong>Voting opens:</strong> <?= date('d M Y',$_vO) ?><?= $_vC ? ' — closes '.date('d M Y',$_vC) : '' ?></div>
                     <?php endif; ?>
                     <?php if ($_nS): ?>
-                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-pen-nib" style="color:#FDD25B;width:18px;"></i> <strong>Nominations:</strong> <?= date('d M Y',strtotime($_nS)) ?><?= $_nE ? ' – '.date('d M Y',strtotime($_nE)) : '' ?></div>
+                    <div style="font-size:.82rem;color:#333;"><i class="fas fa-pen-nib" style="color:#DB6A27;width:18px;"></i> <strong>Nominations:</strong> <?= date('d M Y',strtotime($_nS)) ?><?= $_nE ? ' – '.date('d M Y',strtotime($_nE)) : '' ?></div>
                     <?php endif; ?>
                 </div>
                 <!-- CTAs — driven by event phase -->
                 <div style="display:flex;gap:12px;flex-wrap:wrap;">
                     <?php if ($_vI): ?>
-                    <a href="<?= SITE_URL ?>/nominees?event=<?= urlencode($featuredSlug) ?>" class="theme-btn btn-style-one" style="background:#FDD25B;border-color:#FDD25B;"><span class="btn-title">Vote Now →</span></a>
+                    <a href="<?= SITE_URL ?>/nominees?event=<?= urlencode($featuredSlug) ?>" class="theme-btn btn-style-one" style="background:#DB6A27;border-color:#DB6A27;"><span class="btn-title">Vote Now →</span></a>
                     <?php elseif ($_galaPhase === 'nomination'): ?>
                     <a href="<?= SITE_URL ?>/nominate?event=<?= urlencode($featuredSlug) ?>" class="theme-btn btn-style-one"><span class="btn-title">Nominate Now</span></a>
                     <?php elseif ($__hasTkt): ?>
@@ -442,7 +460,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                          onerror="this.parentElement.style.background='linear-gradient(<?= $_oeGrad ?>)';this.style.display='none';">
                     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);"></div>
                     <!-- Phase badge -->
-                    <span style="position:absolute;top:14px;left:14px;font-size:.62rem;font-weight:800;background:<?= $_oeVoting ? '#FDD25B' : '#22c55e' ?>;color:#fff;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;">
+                    <span style="position:absolute;top:14px;left:14px;font-size:.62rem;font-weight:800;background:<?= $_oeVoting ? '#DB6A27' : '#22c55e' ?>;color:#fff;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;">
                         <?= $_oeVoting ? 'Voting Open' : ($_oePhase === 'nomination' ? 'Nominations Open' : 'Coming Soon') ?>
                     </span>
                     <!-- Event name overlay -->
@@ -459,7 +477,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <!-- Watermark trophy -->
                     <i class="flaticon-trophy-1" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:5rem;color:rgba(190,155,63,.1);pointer-events:none;"></i>
                     <!-- Phase badge -->
-                    <span style="display:inline-block;font-size:.62rem;font-weight:800;background:<?= $_oeVoting ? '#FDD25B' : '#22c55e' ?>;color:#fff;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;">
+                    <span style="display:inline-block;font-size:.62rem;font-weight:800;background:<?= $_oeVoting ? '#DB6A27' : '#22c55e' ?>;color:#fff;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;">
                         <?= $_oeVoting ? 'Voting Open' : ($_oePhase === 'nomination' ? 'Nominations Open' : 'Coming Soon') ?>
                     </span>
                     <h4 style="color:#fff;font-weight:800;font-size:1.15rem;margin:0 0 8px;line-height:1.3;max-width:220px;"><?= htmlspecialchars($_oe['name'] ?? '') ?></h4>
@@ -484,10 +502,10 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                         <span style="font-size:.75rem;background:#f5f5f5;color:#555;border:1px solid #e5e5e5;padding:3px 10px;border-radius:20px;font-weight:600;"><i class="fas fa-calendar" style="margin-right:4px;"></i><?= $_oeEventDt ?></span>
                         <?php endif; ?>
                         <?php if ($_oePromoted > 0): ?>
-                        <span style="font-size:.75rem;background:#fff8ee;color:#8a6220;border:1px solid #e8d8a0;padding:3px 10px;border-radius:20px;font-weight:600;"><i class="fas fa-vote-yea" style="margin-right:4px;color:#FDD25B;"></i><?= $_oePromoted ?> in voting</span>
+                        <span style="font-size:.75rem;background:#fff8ee;color:#8a6220;border:1px solid #e8d8a0;padding:3px 10px;border-radius:20px;font-weight:600;"><i class="fas fa-vote-yea" style="margin-right:4px;color:#DB6A27;"></i><?= $_oePromoted ?> in voting</span>
                         <?php endif; ?>
                         <?php if ($_oeTotalCats > 0): ?>
-                        <span style="font-size:.75rem;background:#f5f5f5;color:#555;border:1px solid #e5e5e5;padding:3px 10px;border-radius:20px;font-weight:600;"><i class="fas fa-trophy" style="margin-right:4px;color:#FDD25B;"></i><?= $_oeTotalCats ?> categories</span>
+                        <span style="font-size:.75rem;background:#f5f5f5;color:#555;border:1px solid #e5e5e5;padding:3px 10px;border-radius:20px;font-weight:600;"><i class="fas fa-trophy" style="margin-right:4px;color:#DB6A27;"></i><?= $_oeTotalCats ?> categories</span>
                         <?php endif; ?>
                     </div>
 
@@ -495,8 +513,8 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <div style="margin-top:auto;display:flex;gap:8px;">
                         <?php if ($_oeVoting): ?>
                         <a href="<?= SITE_URL ?>/nominees?event=<?= urlencode($_oeSlug) ?>"
-                           style="flex:1;display:block;text-align:center;background:#FDD25B;color:#fff;font-weight:700;font-size:.85rem;padding:11px 14px;border-radius:10px;text-decoration:none;transition:background .2s;"
-                           onmouseover="this.style.background='#a8883a';" onmouseout="this.style.background='#FDD25B';">
+                           style="flex:1;display:block;text-align:center;background:#DB6A27;color:#fff;font-weight:700;font-size:.85rem;padding:11px 14px;border-radius:10px;text-decoration:none;transition:background .2s;"
+                           onmouseover="this.style.background='#a8883a';" onmouseout="this.style.background='#DB6A27';">
                             Vote Now →
                         </a>
                         <?php elseif ($_oePhase === 'nomination'): ?>
@@ -521,16 +539,16 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         <!-- Pagination -->
         <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px;">
             <?php if ($_oePage > 1): ?>
-            <a href="?ep=<?= $_oePage-1 ?>#more-events" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;border:2px solid rgba(190,155,63,.4);background:transparent;color:#FDD25B;font-weight:700;text-decoration:none;transition:all .18s;">&lsaquo;</a>
+            <a href="?ep=<?= $_oePage-1 ?>#more-events" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;border:2px solid rgba(190,155,63,.4);background:transparent;color:#DB6A27;font-weight:700;text-decoration:none;transition:all .18s;">&lsaquo;</a>
             <?php endif; ?>
             <?php for ($__p = 1; $__p <= $_oePages; $__p++): ?>
             <a href="?ep=<?= $__p ?>#more-events"
-               style="display:flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:8px;border:2px solid <?= $__p===$_oePage ? '#FDD25B' : 'rgba(190,155,63,.3)' ?>;background:<?= $__p===$_oePage ? '#FDD25B' : 'transparent' ?>;color:<?= $__p===$_oePage ? '#fff' : '#FDD25B' ?>;font-weight:700;text-decoration:none;font-size:.85rem;padding:0 10px;">
+               style="display:flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:8px;border:2px solid <?= $__p===$_oePage ? '#DB6A27' : 'rgba(190,155,63,.3)' ?>;background:<?= $__p===$_oePage ? '#DB6A27' : 'transparent' ?>;color:<?= $__p===$_oePage ? '#fff' : '#DB6A27' ?>;font-weight:700;text-decoration:none;font-size:.85rem;padding:0 10px;">
                 <?= $__p ?>
             </a>
             <?php endfor; ?>
             <?php if ($_oePage < $_oePages): ?>
-            <a href="?ep=<?= $_oePage+1 ?>#more-events" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;border:2px solid rgba(190,155,63,.4);background:transparent;color:#FDD25B;font-weight:700;text-decoration:none;">&rsaquo;</a>
+            <a href="?ep=<?= $_oePage+1 ?>#more-events" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;border:2px solid rgba(190,155,63,.4);background:transparent;color:#DB6A27;font-weight:700;text-decoration:none;">&rsaquo;</a>
             <?php endif; ?>
         </div>
         <?php endif; ?>
@@ -603,13 +621,13 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
     var currentPage  = 1;
     var filtered     = [];
 
-    var statusColors = {collecting:'#22c55e', promoted:'#FDD25B', closed:'#ef4444', completed:'#6366f1'};
+    var statusColors = {collecting:'#22c55e', promoted:'#DB6A27', closed:'#ef4444', completed:'#6366f1'};
     var statusLabels = {collecting:'Accepting Nominations', promoted:'Voting Open', closed:'Closed', completed:'Done'};
 
     var tabStyle      = 'font-size:.82rem;font-weight:700;padding:8px 18px;border-radius:24px;border:2px solid rgba(190,155,63,.4);background:transparent;color:rgba(255,255,255,.65);cursor:pointer;transition:all .2s;white-space:nowrap;';
-    var tabActiveStyle= 'font-size:.82rem;font-weight:700;padding:8px 18px;border-radius:24px;border:2px solid #FDD25B;background:#FDD25B;color:#fff;cursor:pointer;transition:all .2s;white-space:nowrap;';
+    var tabActiveStyle= 'font-size:.82rem;font-weight:700;padding:8px 18px;border-radius:24px;border:2px solid #DB6A27;background:#DB6A27;color:#fff;cursor:pointer;transition:all .2s;white-space:nowrap;';
     var pillStyle     = 'font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:20px;border:1.5px solid rgba(190,155,63,.5);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;transition:all .18s;white-space:nowrap;';
-    var pillActiveStyle='font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:20px;border:1.5px solid #FDD25B;background:#FDD25B;color:#fff;cursor:pointer;transition:all .18s;white-space:nowrap;';
+    var pillActiveStyle='font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:20px;border:1.5px solid #DB6A27;background:#DB6A27;color:#fff;cursor:pointer;transition:all .18s;white-space:nowrap;';
 
     function ev()   { return EVENTS[activeEventIdx]; }
     function cats() { return ev().cats; }
@@ -658,10 +676,10 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         var e   = ev();
         var html = '';
         if (e.voting_is_open || e.promoted_count > 0) {
-            html += '<a href="'+SITE+'/nominees?event='+encodeURIComponent(e.slug)+'" class="theme-btn btn-style-one" style="background:#FDD25B;border-color:#FDD25B;"><span class="btn-title">Vote Now &rarr;</span></a>';
+            html += '<a href="'+SITE+'/nominees?event='+encodeURIComponent(e.slug)+'" class="theme-btn btn-style-one" style="background:#DB6A27;border-color:#DB6A27;"><span class="btn-title">Vote Now &rarr;</span></a>';
         }
         if (e.collecting_count > 0) {
-            var nomStyle = (e.voting_is_open || e.promoted_count > 0) ? 'class="theme-btn btn-style-two btn-ghost"' : 'class="theme-btn btn-style-one" style="background:#FDD25B;border-color:#FDD25B;"';
+            var nomStyle = (e.voting_is_open || e.promoted_count > 0) ? 'class="theme-btn btn-style-two btn-ghost"' : 'class="theme-btn btn-style-one" style="background:#DB6A27;border-color:#DB6A27;"';
             html += '<a href="'+SITE+'/nominate?event='+encodeURIComponent(e.slug)+'" '+nomStyle+'><span class="btn-title">Submit a Nomination</span></a>';
         }
         html += '<a href="'+SITE+'/categories?event='+encodeURIComponent(e.slug)+'" class="theme-btn btn-style-two btn-ghost"><span class="btn-title">Browse All '+e.total_cats+' Categories &rarr;</span></a>';
@@ -703,7 +721,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         var nomUrl      = SITE+'/nominate?event='+encodeURIComponent(e.slug);
         var nomineesUrl = SITE+'/nominees?event='+encodeURIComponent(e.slug);
         var groupBadge  = cat.group
-            ? '<span style="position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:700;background:rgba(0,0,0,.55);color:#FDD25B;padding:2px 9px;border-radius:20px;letter-spacing:.5px;backdrop-filter:blur(4px);">'+cat.group+'</span>'
+            ? '<span style="position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:700;background:rgba(0,0,0,.55);color:#DB6A27;padding:2px 9px;border-radius:20px;letter-spacing:.5px;backdrop-filter:blur(4px);">'+cat.group+'</span>'
             : '';
         var imgHtml = cat.image
             ? '<div style="position:relative;height:120px;overflow:hidden;"><img src="'+cat.image+'" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.background=\'linear-gradient(135deg,var(--dfa-primary),var(--dfa-primary-dark))\';this.style.display=\'none\';"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(190,155,63,.65));"></div>'+groupBadge+'</div>'
@@ -711,10 +729,10 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         var color  = statusColors[cat.status] || '#888';
         var label  = statusLabels[cat.status] || cat.status;
         var ctaHtml = (cat.status==='promoted')
-            ? '<a href="'+nomineesUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#FDD25B;font-weight:700;text-decoration:none;">Vote Now \u2192</a>'
+            ? '<a href="'+nomineesUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#DB6A27;font-weight:700;text-decoration:none;">Vote Now \u2192</a>'
             : (!e.voting_is_open && cat.status==='collecting')
-                ? '<a href="'+nomUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#FDD25B;font-weight:700;text-decoration:none;">Nominate \u2192</a>'
-                : '<a href="'+nomineesUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#FDD25B;font-weight:700;text-decoration:none;">View Nominees \u2192</a>';
+                ? '<a href="'+nomUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#DB6A27;font-weight:700;text-decoration:none;">Nominate \u2192</a>'
+                : '<a href="'+nomineesUrl+'&category='+cat.slug+'" onclick="event.stopPropagation();" style="font-size:.76rem;color:#DB6A27;font-weight:700;text-decoration:none;">View Nominees \u2192</a>';
         var countTxt = cat.count > 0
             ? '<span style="font-size:.71rem;color:rgba(255,255,255,.45);"><i class="fas fa-users" style="margin-right:3px;"></i>'+cat.count+' nominated</span>'
             : '<span style="font-size:.71rem;color:rgba(255,255,255,.3);">No nominees yet</span>';
@@ -753,7 +771,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         var html = '';
         for (var i=1; i<=total; i++) {
             var act = i === currentPage;
-            html += '<button onclick="goCatPage('+i+')" style="min-width:34px;height:34px;border-radius:8px;border:2px solid '+(act?'#FDD25B':'rgba(190,155,63,.3)')+';background:'+(act?'#FDD25B':'transparent')+';color:'+(act?'#fff':'#FDD25B')+';font-weight:700;font-size:.8rem;cursor:pointer;padding:0 10px;transition:all .18s;">'+i+'</button>';
+            html += '<button onclick="goCatPage('+i+')" style="min-width:34px;height:34px;border-radius:8px;border:2px solid '+(act?'#DB6A27':'rgba(190,155,63,.3)')+';background:'+(act?'#DB6A27':'transparent')+';color:'+(act?'#fff':'#DB6A27')+';font-weight:700;font-size:.8rem;cursor:pointer;padding:0 10px;transition:all .18s;">'+i+'</button>';
         }
         pag.innerHTML = html;
     }
@@ -808,7 +826,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         var cta = document.getElementById('catModalCta');
         if (cat.status==='promoted') {
             cta.href=nomineesUrl+'&category='+cat.slug; cta.querySelector('.btn-title').textContent='Vote Now \u2192';
-            cta.style.background='#FDD25B'; cta.style.borderColor='#FDD25B';
+            cta.style.background='#DB6A27'; cta.style.borderColor='#DB6A27';
         } else if (!e.voting_is_open && cat.status==='collecting') {
             cta.href=nomUrl+'&category='+cat.slug; cta.querySelector('.btn-title').textContent='Nominate for this category \u2192';
             cta.style.background=''; cta.style.borderColor='';
@@ -881,9 +899,9 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
             $tIcon      = $tIsTable ? 'users' : ($tIsVIP ? 'star' : 'ticket-alt');
             $tFaded     = $tStatus !== 'available' ? 'opacity:.75;' : '';
             $tHeaderBg  = $tIsVIP
-                ? 'linear-gradient(135deg,#8a6e2a,#FDD25B)'
+                ? 'linear-gradient(135deg,#8a6e2a,#DB6A27)'
                 : 'linear-gradient(135deg,'.BRAND_PRIMARY.',#3D0608)';
-            $tBorder    = $tIsVIP ? '#FDD25B' : '#e5e7eb';
+            $tBorder    = $tIsVIP ? '#DB6A27' : '#e5e7eb';
         ?>
         <div class="col-lg-4 col-md-6 col-sm-12 wow fadeInUp" style="margin-bottom:28px;">
             <div style="background:#fff;border:1.5px solid <?= $tBorder ?>;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:100%;<?= $tFaded ?><?= $tIsVIP ? 'box-shadow:0 8px 32px rgba(190,155,63,.18);' : '' ?>">
@@ -895,7 +913,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <?php elseif ($tStatus === 'coming_soon'): ?>
                     <span style="position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;background:rgba(255,255,255,.22);color:#fff;padding:2px 10px;border-radius:20px;">Coming Soon</span>
                     <?php elseif ($tEarlyBird): ?>
-                    <span style="position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;background:#FDD25B;color:#fff;padding:2px 10px;border-radius:20px;">Early Bird</span>
+                    <span style="position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;background:#DB6A27;color:#fff;padding:2px 10px;border-radius:20px;">Early Bird</span>
                     <?php else: ?>
                     <span style="position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;background:#16a34a;color:#fff;padding:2px 10px;border-radius:20px;">On Sale</span>
                     <?php endif; ?>
@@ -918,7 +936,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <ul style="list-style:none;padding:0;margin:0 0 14px;flex:1;">
                         <?php foreach (array_slice($tkt['benefits'],0,4) as $tb): ?>
                         <li style="font-size:.85rem;color:#444;padding:5px 0;border-bottom:1px solid #f4f4f4;display:flex;align-items:center;gap:8px;">
-                            <i class="fas fa-check" style="color:#FDD25B;font-size:.7rem;flex-shrink:0;"></i><?= htmlspecialchars($tb) ?>
+                            <i class="fas fa-check" style="color:#DB6A27;font-size:.7rem;flex-shrink:0;"></i><?= htmlspecialchars($tb) ?>
                         </li>
                         <?php endforeach; ?>
                     </ul>
@@ -926,7 +944,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <?php if ($tStatus === 'coming_soon' && $tSaleStart && $tSaleStart > time()): ?>
                     <div style="font-size:.75rem;color:#999;margin-bottom:12px;">Sales open: <strong style="color:var(--dfa-primary);"><?= date('d M Y', $tSaleStart) ?></strong></div>
                     <?php elseif ($tStatus === 'available' && $tSaleEnd): ?>
-                    <div style="font-size:.75rem;color:#999;margin-bottom:12px;">Offer ends: <strong style="color:#FDD25B;"><?= $tSaleEnd ?></strong></div>
+                    <div style="font-size:.75rem;color:#999;margin-bottom:12px;">Offer ends: <strong style="color:#DB6A27;"><?= $tSaleEnd ?></strong></div>
                     <?php endif; ?>
                     <?php if ($tStatus === 'available'): ?>
                     <a href="<?= SITE_URL ?>/tickets"
@@ -1021,7 +1039,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                 <div class="tab active-tab">
                     <?php if (!empty($day['date'])): ?>
                     <div style="margin-bottom:20px;">
-                        <h6 style="color:var(--dfa-primary);"><i class="fas fa-calendar-day" style="color:#FDD25B;margin-right:8px;"></i><?= date('l, d F Y', strtotime($day['date'])) ?></h6>
+                        <h6 style="color:var(--dfa-primary);"><i class="fas fa-calendar-day" style="color:#DB6A27;margin-right:8px;"></i><?= date('l, d F Y', strtotime($day['date'])) ?></h6>
                     </div>
                     <?php endif; ?>
                     <div class="schedule-timeline">
@@ -1110,7 +1128,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <div class="lower-content">
                         <div class="author">
                             <figure class="thumb">
-                                <img src="<?= SITE_URL ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" style="background:#FDD25B; object-fit:contain; border-radius:50%; padding:2px;">
+                                <img src="<?= SITE_URL ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" style="background:#DB6A27; object-fit:contain; border-radius:50%; padding:2px;">
                             </figure>
                             <h5 class="name">IKWA Top 50 Under 40</h5>
                         </div>
@@ -1168,7 +1186,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                             <?= htmlspecialchars($sp['name'] ?? '') ?>
                         </span>
                         <?php
-                        $tierBadgeColors = ['title'=>'#FDD25B','partner'=>BRAND_PRIMARY,'gold'=>'#a07c00','silver'=>'#666','bronze'=>'#7a4000'];
+                        $tierBadgeColors = ['title'=>'#DB6A27','partner'=>BRAND_PRIMARY,'gold'=>'#a07c00','silver'=>'#666','bronze'=>'#7a4000'];
                         $tierBadgeLabel  = ['title'=>'Title Sponsor','partner'=>'Partner','gold'=>'Gold','silver'=>'Silver','bronze'=>'Bronze'];
                         $t = $sp['tier'] ?? '';
                         if ($t): ?>
