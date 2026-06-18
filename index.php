@@ -2,7 +2,7 @@
 include 'config/config.php';
 include 'libs/App.php';
 
-$blogResp  = tuqio_api('/api/public/blog');
+$blogResp  = tuqio_api('/api/public/blog?client=' . CLIENT_SLUG, 300);
 $blogPosts = array_slice($blogResp['data'] ?? [], 0, 3);
 
 // ── All Baraka events — driven by client param, no hardcoding ──────────
