@@ -106,7 +106,7 @@ if ($_vO > 0 && $_now >= $_vO && ($_vC === 0 || $_now <= $_vC)) {
 
 // Date helpers — MUST be defined before HTML output (used by slide 3 at line ~248)
 $_galaDate       = !empty($galaEvent['start_date'])      ? date('d M Y', strtotime($galaEvent['start_date']))      : null;
-$_galaMon        = !empty($galaEvent['start_date'])      ? date('F Y',   strtotime($galaEvent['start_date']))      : 'October 2026';
+$_galaMon        = !empty($galaEvent['start_date'])      ? date('F Y',   strtotime($galaEvent['start_date']))      : 'August 2026';
 $_votingOpensFmt = !empty($galaEvent['voting_opens_at']) ? date('F j, Y',strtotime($galaEvent['voting_opens_at'])) : 'July 3, 2026';
 $_votingOpensMon = !empty($galaEvent['voting_opens_at']) ? date('F Y',   strtotime($galaEvent['voting_opens_at'])) : 'July 2026';
 $_venueStr       = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? '', $galaEvent['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';

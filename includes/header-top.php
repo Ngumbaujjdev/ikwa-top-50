@@ -9,21 +9,16 @@ if (!isset($galaEvent)) {
     if (!$galaEvent && !empty($_htResp['data'])) $galaEvent = $_htResp['data'][0];
 }
 
-// Build dynamic announcement line
-$_htVotingOpens = null;
-$_htGalaDate    = null;
-if (!empty($galaEvent['voting_opens_at'])) {
-    $_htVotingOpens = date('F j, Y', strtotime($galaEvent['voting_opens_at']));
-}
-if (!empty($galaEvent['start_date'])) {
-    $_htGalaDate = date('F j, Y', strtotime($galaEvent['start_date']));
-}
+// Short announcement — abbreviated dates keep it on one line
+$_htVOpen  = !empty($galaEvent['voting_opens_at'])  ? date('M j', strtotime($galaEvent['voting_opens_at']))  : null;
+$_htVClose = !empty($galaEvent['voting_closes_at']) ? date('M j', strtotime($galaEvent['voting_closes_at'])) : null;
+$_htGala   = !empty($galaEvent['start_date'])       ? date('M j, Y', strtotime($galaEvent['start_date']))    : null;
 
-if ($_htVotingOpens) {
-    $_htBar = 'Voting Opens ' . $_htVotingOpens;
-    if ($_htGalaDate) $_htBar .= ' · Gala Night ' . $_htGalaDate;
+if ($_htVOpen) {
+    $_htBar = 'Voting: ' . $_htVOpen . ($_htVClose ? '–' . $_htVClose : '');
+    if ($_htGala) $_htBar .= ' · Gala: ' . $_htGala;
 } else {
-    $_htBar = 'Voting Opens July 3, 2026 · Gala Night October 10, 2026';
+    $_htBar = 'Voting: Jul 3–28 · Gala: Aug 1, 2026';
 }
 ?>
 <div class="header-top">
@@ -32,8 +27,6 @@ if ($_htVotingOpens) {
             <div class="top-left">
                 <ul class="contact-list-two">
                     <li><strong><?= htmlspecialchars($_htBar) ?></strong></li>
-                    <li><a href="mailto:<?= ADMIN_EMAIL ?>" style="color:inherit;"><?= ADMIN_EMAIL ?></a></li>
-                    <li><a href="tel:<?= SITE_PHONE ?>" style="color:inherit;"><?= SITE_PHONE ?></a></li>
                 </ul>
             </div>
             <div class="top-right">

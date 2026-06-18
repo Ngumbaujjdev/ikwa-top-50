@@ -96,10 +96,12 @@
            style="display:block;text-align:center;background:linear-gradient(135deg,var(--dfa-primary),var(--dfa-gold));color:#fff;font-weight:800;font-size:.95rem;padding:14px;border-radius:10px;text-decoration:none;transition:opacity .2s;margin-bottom:10px;">
             <i class="fas fa-pen-nib" style="margin-right:8px;"></i>Nominate Now &rarr;
         </a>
+        <?php if (isset($_ticketsAvailable) && $_ticketsAvailable): ?>
         <a href="<?= SITE_URL ?>/tickets" onclick="closeVoteModal();"
            style="display:block;text-align:center;background:#fff;color:var(--dfa-primary);border:2px solid var(--dfa-primary);font-weight:800;font-size:.95rem;padding:12px;border-radius:10px;text-decoration:none;transition:opacity .2s;">
             <i class="fas fa-ticket-alt" style="margin-right:8px;"></i>Get Gala Tickets
         </a>
+        <?php endif; ?>
         <?php endif; ?>
         <p style="text-align:center;font-size:.75rem;color:#bbb;margin:12px 0 0;cursor:pointer;" onclick="closeVoteModal();">Dismiss</p>
     </div>

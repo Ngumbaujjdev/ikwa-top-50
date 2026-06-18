@@ -103,7 +103,7 @@
 
                         <!-- CTA block -->
                         <div style="margin-top:24px;background:rgba(253,210,91,0.15);border:1px solid rgba(253,210,91,0.3);border-radius:8px;padding:16px;text-align:center;">
-                            <p style="color:#fff;font-size:.85rem;margin-bottom:10px;">Voting opens August 2026. Gala Night in October 2026. Get your vote bundle today!</p>
+                            <p style="color:#fff;font-size:.85rem;margin-bottom:10px;">Voting opens August 2026. Gala Night in August 2026. Get your vote bundle today!</p>
                             <a href="<?php echo SITE_URL; ?>/tickets"
                                class="theme-btn btn-style-one"
                                style="font-size:.8rem;padding:8px 18px;">
@@ -122,7 +122,7 @@
                                 <span style="color:#FDD25B;font-size:18px;margin-top:2px;min-width:20px;"><i class="flaticon-location"></i></span>
                                 <div>
                                     <span style="color:rgba(255,255,255,0.75);font-size:.9rem;line-height:1.6;">Nairobi, Kenya</span><br>
-                                    <span style="color:rgba(255,255,255,0.45);font-size:.8rem;">Gala Night — October 2026 (Venue TBA)</span>
+                                    <span style="color:rgba(255,255,255,0.45);font-size:.8rem;">Gala Night — August 1, 2026 · Swiss Lenana</span>
                                 </div>
                             </li>
                             <li style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;">

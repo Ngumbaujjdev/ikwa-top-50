@@ -251,13 +251,13 @@ i.fa, i.fas, i.fab, i.far {
 /* ── Events nav dropdown: Featured label ── */
 .mega-menu .featured-label { color: var(--dfa-primary) !important; }
 
-/* ── Slide 1: radial gradient overlay (gold centre → black, mirrors mema) ── */
+/* ── Slide 1: dark left overlay so text is readable over bright golden image ── */
 .slide-bg-1:before {
-    background: radial-gradient(
-        ellipse at center,
-        rgba(190, 155, 63, 0.30) 0%,
-        rgba(0, 0, 0, 0.75) 55%,
-        rgba(0, 0, 0, 0.92) 100%
+    background: linear-gradient(
+        to right,
+        rgba(20, 10, 8, 0.88) 0%,
+        rgba(20, 10, 8, 0.70) 50%,
+        rgba(20, 10, 8, 0.25) 100%
     ) !important;
     opacity: 1 !important;
 }

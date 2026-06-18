@@ -4,7 +4,7 @@ include 'libs/App.php';
 $galaAbout      = tuqio_api('/api/public/events/ikwa-top-50-under-40-2026');
 $galaEvent      = $galaAbout;   // share with header-top
 $aboutSponsors  = $galaAbout['sponsors'] ?? [];
-$_galaMon       = !empty($galaAbout['start_date'])      ? date('F Y',    strtotime($galaAbout['start_date']))      : 'October 2026';
+$_galaMon       = !empty($galaAbout['start_date'])      ? date('F Y',    strtotime($galaAbout['start_date']))      : 'August 2026';
 $_galaDate      = !empty($galaAbout['start_date'])      ? date('d M Y',  strtotime($galaAbout['start_date']))      : null;
 $_votingOpensMon= !empty($galaAbout['voting_opens_at']) ? date('F Y',    strtotime($galaAbout['voting_opens_at'])) : 'July 2026';
 $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '', $galaAbout['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
@@ -282,11 +282,14 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
     <div class="auto-container">
         <div class="row">
             <?php
+            $_sVOpen  = !empty($galaAbout['voting_opens_at'])  ? date('M j', strtotime($galaAbout['voting_opens_at']))  : 'Jul 3';
+            $_sVClose = !empty($galaAbout['voting_closes_at']) ? date('M j', strtotime($galaAbout['voting_closes_at'])) : 'Jul 28';
+            $_sGala   = !empty($galaAbout['start_date'])       ? date('M j', strtotime($galaAbout['start_date']))       : 'Aug 1';
             $statsArr = [
-                ['50',        'Women Recognised',        'fa-crown'],
-                ['28',        'Award Categories',        'fa-trophy'],
-                ['Jul 3–28',  'Voting Window 2026',      'fa-vote-yea'],
-                ['Oct 10',    'Gala Night 2026',         'fa-calendar-alt'],
+                ['50',                          'Women Recognised',   'fa-crown'],
+                ['28',                          'Award Categories',   'fa-trophy'],
+                [$_sVOpen . '–' . $_sVClose,   'Voting Window 2026', 'fa-vote-yea'],
+                [$_sGala,                       'Gala Night 2026',    'fa-calendar-alt'],
             ];
             foreach ($statsArr as $idx => [$n,$l,$i]): ?>
             <div class="col-md-3 col-sm-6 counter-col wow zoomIn" data-wow-delay="<?= $idx * 150 ?>ms">
@@ -326,7 +329,8 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
                 <div class="step-wrap">
                     <div class="step-num">3</div>
                     <h5>Step 3 — Gala Night &amp; Summit</h5>
-                    <p>Join us on <strong>October 10, 2026 at 4:00 PM</strong> at <?= htmlspecialchars($_venueStr) ?> — an electrifying gala dinner, awards ceremony and high-level summit celebrating Kenya's Top 50 Women in Business.</p>
+                    <?php $_galaFmt = !empty($galaAbout['start_date']) ? date('F j, Y', strtotime($galaAbout['start_date'])) : 'August 1, 2026'; ?>
+                    <p>Join us on <strong><?= htmlspecialchars($_galaFmt) ?> at 4:00 PM</strong> at <?= htmlspecialchars($_venueStr) ?> — an electrifying gala dinner, awards ceremony and high-level summit celebrating Kenya's Top 50 Women in Business.</p>
                 </div>
             </div>
         </div>
