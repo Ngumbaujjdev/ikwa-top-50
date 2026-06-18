@@ -8,7 +8,7 @@
 
                     <div class="logo-box">
 
-                        <div class="logo"><a href="./"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:60px; width:auto; display:block;"></a></div>
+                        <div class="logo"><a href="./"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-nav.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:60px; width:auto; display:block;"></a></div>
 
                         <div class="upper-right">
 

@@ -29,7 +29,7 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
             <div class="logo-box">
                 <div class="logo">
                     <a href="<?php echo SITE_URL; ?>/">
-                        <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg"
+                        <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-nav.svg"
                              alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40"
                              style="height:70px; width:auto; display:block;">
                     </a>

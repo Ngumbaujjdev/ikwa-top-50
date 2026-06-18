@@ -245,11 +245,11 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
                     <div class="content-box">
 
-                        <span class="title animate-1">Voting Opens August 2026</span>
+                        <span class="title animate-1">Voting Opens <?= htmlspecialchars($_votingOpensFmt) ?></span>
 
                         <h2 class="animate-2">Your Vote Puts Her <br>on the Stage.</h2>
 
-                        <div class="text animate-3">Cast your votes from August 2026 and join us at the IKWA Gala Night in October 2026 — an electrifying celebration of women who lead, build and inspire across Kenya</div>
+                        <div class="text animate-3">Cast your votes from <?= htmlspecialchars($_votingOpensMon) ?> and join us at the IKWA Gala Night in <?= htmlspecialchars($_galaMon) ?> — an electrifying celebration of women who lead, build and inspire across Kenya</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">Vote Now</span></a>
@@ -276,10 +276,13 @@ $_galaBanner  = !empty($galaEvent['banner_image'])
               : (!empty($galaEvent['thumbnail_image'])
                   ? (str_starts_with($galaEvent['thumbnail_image'], 'http') ? $galaEvent['thumbnail_image'] : API_STORAGE . $galaEvent['thumbnail_image'])
                   : '');
-$_galaDate    = !empty($galaEvent['start_date']) ? date('d M Y', strtotime($galaEvent['start_date'])) : null;
-$_phaseLabels = ['voting'=>'Voting Open','on_sale'=>'Tickets On Sale','nomination'=>'Nominations Open','upcoming'=>'Coming Soon'];
-$_phaseLabel  = $_phaseLabels[$_galaPhase] ?? 'Coming Soon';
-$_venueStr    = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? '', $galaEvent['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
+$_galaDate      = !empty($galaEvent['start_date'])       ? date('d M Y', strtotime($galaEvent['start_date']))       : null;
+$_galaMon       = !empty($galaEvent['start_date'])       ? date('F Y',   strtotime($galaEvent['start_date']))       : 'October 2026';
+$_votingOpensFmt= !empty($galaEvent['voting_opens_at'])  ? date('F j, Y',strtotime($galaEvent['voting_opens_at']))  : 'August 1, 2026';
+$_votingOpensMon= !empty($galaEvent['voting_opens_at'])  ? date('F Y',   strtotime($galaEvent['voting_opens_at']))  : 'August 2026';
+$_phaseLabels   = ['voting'=>'Voting Open','on_sale'=>'Tickets On Sale','nomination'=>'Nominations Open','upcoming'=>'Coming Soon'];
+$_phaseLabel    = $_phaseLabels[$_galaPhase] ?? 'Coming Soon';
+$_venueStr      = trim(implode(', ', array_filter([$galaEvent['venue_name'] ?? '', $galaEvent['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
 // Ticket helpers
 $__ftk     = array_filter($ticketTypes, fn($t)=>!empty($t['sale_starts_at']) && strtotime($t['sale_starts_at'])>time());
 usort($__ftk, fn($a,$b)=>strtotime($a['sale_starts_at'])<=>strtotime($b['sale_starts_at']));
@@ -989,7 +992,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                         <div class="icon"><span class="flaticon-trophy-1"></span></div>
                     </div>
                     <h4>3. Celebrate the Winners</h4>
-                    <p>Join us at the IKWA Top 50 Under 40 Gala on October 2026 at the Nairobi, Kenya — a landmark celebration of innovation, creativity, and cultural and entertainment excellence in Kenya.</p>
+                    <p>Join us at the IKWA Top 50 Under 40 Gala in <?= htmlspecialchars($_galaMon) ?> at <?= htmlspecialchars($_venueStr) ?> — a landmark celebration of Kenya's most inspiring women in business.</p>
                     <a href="<?= SITE_URL ?>/tickets" class="read-more">Get Tickets <span class="fa fa-arrow-right"></span></a>
                 </div>
             </div>
@@ -1005,7 +1008,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
 <section class="schedule-section" style="background:#f9fafb;padding:80px 0;">
     <div class="auto-container">
         <div class="sec-title text-center">
-            <span class="sub-title">October 2026 &mdash; Nairobi, Kenya, Nairobi</span>
+            <span class="sub-title"><?= htmlspecialchars($_galaMon) ?> &mdash; <?= htmlspecialchars($_venueStr) ?></span>
             <h2>Gala Evening Programme</h2>
             <span class="divider"></span>
         </div>

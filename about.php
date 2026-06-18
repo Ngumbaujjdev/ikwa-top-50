@@ -1,8 +1,13 @@
 <?php
 include 'config/config.php';
 include 'libs/App.php';
-$galaAbout     = tuqio_api('/api/public/events/ikwa-top-50-under-40-2026');
-$aboutSponsors = $galaAbout['sponsors'] ?? [];
+$galaAbout      = tuqio_api('/api/public/events/ikwa-top-50-under-40-2026');
+$galaEvent      = $galaAbout;   // share with header-top
+$aboutSponsors  = $galaAbout['sponsors'] ?? [];
+$_galaMon       = !empty($galaAbout['start_date'])      ? date('F Y',    strtotime($galaAbout['start_date']))      : 'October 2026';
+$_galaDate      = !empty($galaAbout['start_date'])      ? date('d M Y',  strtotime($galaAbout['start_date']))      : null;
+$_votingOpensMon= !empty($galaAbout['voting_opens_at']) ? date('F Y',    strtotime($galaAbout['voting_opens_at'])) : 'August 2026';
+$_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '', $galaAbout['venue_city'] ?? '']))) ?: 'Nairobi, Kenya';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -229,7 +234,7 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
             <div class="split-label">Who We Are</div>
             <h2 class="split-heading">Celebrating African Heritage, Pride &amp; Diversity</h2>
             <p class="split-text">IKWA Top 50 Under 40 is an initiative of the Independent Kenya Women Awards (IKWA), dedicated to recognising Kenya's most inspiring women entrepreneurs, executives and leaders aged 40 and under. We celebrate women who are building businesses, driving innovation and shaping Kenya's economic future.</p>
-            <p class="split-text">The 2026 edition spans <strong>28 award categories</strong> across business leadership, entrepreneurship, sector-specific excellence, creative and digital industries. Voting opens in August 2026 with the Gala Night in October 2026 — a landmark celebration of female excellence in Kenya.</p>
+            <p class="split-text">The 2026 edition spans <strong>28 award categories</strong> across business leadership, entrepreneurship, sector-specific excellence, creative and digital industries. Voting opens <?= htmlspecialchars($_votingOpensMon) ?> with the Gala Night in <?= htmlspecialchars($_galaMon) ?> — a landmark celebration of female excellence in Kenya.</p>
             <p class="split-text">This is more than an awards event — it is a movement that amplifies women's voices, opens doors, and inspires the next generation of female leaders across Kenya and East Africa.</p>
             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-one" style="margin-top:8px;">
                 <span class="btn-title">Meet the Nominees →</span>
@@ -287,7 +292,7 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
                 <div class="step-wrap">
                     <div class="step-num">3</div>
                     <h5>Grand Finale</h5>
-                    <p>The Grand Finale takes place <strong>October 2026 at 7:00 PM</strong> at Nairobi, Kenya, Nairobi — a glamorous night where IKWA Top 50 Under 40 2026 is crowned.</p>
+                    <p>The Gala Night takes place in <strong><?= htmlspecialchars($_galaMon) ?></strong> at <?= htmlspecialchars($_venueStr) ?> — a landmark evening where Kenya's Top 50 Women in Business are celebrated and crowned.</p>
                 </div>
             </div>
         </div>

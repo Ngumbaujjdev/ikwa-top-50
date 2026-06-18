@@ -18,7 +18,7 @@
                     <div class="footer-widget about-widget">
                         <div class="logo" style="margin-bottom:20px;">
                             <a href="<?php echo SITE_URL; ?>/">
-                                <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg"
+                                <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-dark-bg.svg"
                                      alt="IKWA Top 50 Under 40" style="max-height:70px;width:auto;">
                             </a>
                         </div>

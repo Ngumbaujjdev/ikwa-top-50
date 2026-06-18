@@ -2,7 +2,7 @@
 <div id="loading">
     <div id="loading-center">
         <div id="loading-logo">
-            <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" style="width:160px; margin-bottom:20px;">
+            <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-dark-bg.svg" alt="IKWA Top 50 Under 40" style="width:160px; margin-bottom:20px;">
         </div>
         <div id="loading-center-absolute">
             <div class="object" id="first_object"></div>

@@ -1,6 +1,6 @@
 <div class="mobile-header">
 
-            <div class="logo"><a href="<?php echo SITE_URL; ?>/"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:50px; width:auto; display:block;"></a></div>
+            <div class="logo"><a href="<?php echo SITE_URL; ?>/"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-nav.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:50px; width:auto; display:block;"></a></div>
 
 
 
@@ -44,7 +44,7 @@
 
                 <div class="upper-box">
 
-                    <div class="nav-logo"><a href="<?php echo SITE_URL; ?>/"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:50px; width:auto; display:block;"></a></div>
+                    <div class="nav-logo"><a href="<?php echo SITE_URL; ?>/"><img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-logo-nav.svg" alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40" style="height:50px; width:auto; display:block;"></a></div>
 
                     <div class="close-btn"><i class="icon flaticon-close"></i></div>
 

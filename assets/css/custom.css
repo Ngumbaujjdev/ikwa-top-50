@@ -3,12 +3,12 @@
    Change colors here ONLY — affects entire site
    ======================================== */
 :root {
-    --dfa-primary:      #6B0A14;   /* Malaika dark crimson red */
-    --dfa-primary-2:    #8B1020;   /* Lighter red — hover states */
-    --dfa-primary-dark: #3D0608;   /* Deepest dark red — darkest backgrounds */
-    --dfa-gold:         #FDD25B;   /* Malaika bright gold (logo top) */
-    --dfa-gold-dark:    #CA8D2A;   /* Malaika amber gold (logo bottom) */
-    --dfa-gold-rgb:     253,210,91;/* Gold as RGB for rgba() */
+    --dfa-primary:      #371311;   /* IKWA dark maroon */
+    --dfa-primary-2:    #B01117;   /* IKWA red — hover states */
+    --dfa-primary-dark: #1a0d0c;   /* IKWA deepest dark — darkest backgrounds */
+    --dfa-gold:         #DB6A27;   /* IKWA orange accent */
+    --dfa-gold-dark:    #B85C20;   /* IKWA dark orange */
+    --dfa-gold-rgb:     219,106,39;/* Orange as RGB for rgba() */
     --dfa-done:         var(--dfa-gold);   /* Completion/done state */
 }
 
