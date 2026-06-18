@@ -3,26 +3,25 @@ ob_start();
 
 $_host   = $_SERVER['HTTP_HOST'] ?? '';
 $isLocal = str_contains($_host, 'localhost');
-$isLive  = str_contains($_host, 'missmalaika.tuqiohub.africa');
-// default = also live (any other host routes to production)
+$isLive  = str_contains($_host, 'ikwatop50.tuqiohub.africa');
 
 // ─── Site ──────────────────────────────────────────────────────────────────
-define("SITE_URL", $isLocal ? "http://localhost/miss-malaika" : "https://missmalaika.tuqiohub.africa");
-define("SITE_NAME",   "Miss Malaika Kenya");
-define("ADMIN_EMAIL",       "info@missmalaika.tuqiohub.africa");
-define("SITE_PHONE", "+254115913280"); // WhatsApp & calls
+define("SITE_URL",    $isLocal ? "http://localhost/ikwa-top-50" : "https://ikwatop50.tuqiohub.africa");
+define("SITE_NAME",   "IKWA Top 50 Under 40");
+define("ADMIN_EMAIL", "info@independentkenyawomenawards.com");
+define("SITE_PHONE",  "+254700795879");
 
 // ─── Social ────────────────────────────────────────────────────────────────
-define("SOCIAL_FACEBOOK",  "");
-define("SOCIAL_INSTAGRAM", "");
-define("SOCIAL_TWITTER",   "");
+define("SOCIAL_FACEBOOK",  "https://www.facebook.com/independentkenyawomanawards");
+define("SOCIAL_INSTAGRAM", "https://www.instagram.com/independentkenyawomenawards");
+define("SOCIAL_TWITTER",   "https://twitter.com/ikwaawards");
 define("SOCIAL_LINKEDIN",  "");
-define("SOCIAL_TIKTOK",    "");
+define("SOCIAL_TIKTOK",    "https://www.tiktok.com/@independentkenyawomenawards");
 
 // ─── OG image ──────────────────────────────────────────────────────────────
 define("OG_IMAGE", $isLocal
-    ? "http://localhost/miss-malaika/assets/images/og/malaika-og.webp"
-    : "https://missmalaika.tuqiohub.africa/assets/images/og/malaika-og.webp");
+    ? "http://localhost/ikwa-top-50/assets/images/og/ikwa-top50-og.webp"
+    : "https://ikwatop50.tuqiohub.africa/assets/images/og/ikwa-top50-og.webp");
 
 // ─── API ────────────────────────────────────────────────────────────────────
 define("API_BASE",          $isLocal ? "http://localhost:8000" : "https://tuqio.hekimaconsult.co.ke");
@@ -32,14 +31,15 @@ define("API_STORAGE", API_BASE . "/storage/");
 // ─── Admin (organizer platform) ────────────────────────────────────────────
 define("ADMIN_URL", API_BASE . "/login");
 
-// ─── Miss Malaika Kenya branding ───────────────────────────────────────────
-define("BRAND_PRIMARY", "#6B0A14"); // dark crimson red
-define("BRAND_ACCENT",  "#FDD25B"); // bright gold
+// ─── IKWA Top 50 Under 40 brand colors (from official SVG logo) ────────────
+define("BRAND_PRIMARY", "#371311"); // dark maroon
+define("BRAND_ACCENT",  "#B01117"); // IKWA red
+define("BRAND_ORANGE",  "#DB6A27"); // IKWA orange
 
 // ─── Client slug (used in API calls) ───────────────────────────────────────
-define("CLIENT_SLUG", "miss-malaika-kenya");
+define("CLIENT_SLUG", "ikwa-top-50-under-40");
 
-// ─── API response cache (file-based, shared across all PHP processes) ─────
+// ─── API response cache ────────────────────────────────────────────────────
 define("API_CACHE_DIR", __DIR__ . '/../cache/api');
 
 function tuqio_api_cache_get(string $key): ?array {
@@ -57,7 +57,6 @@ function tuqio_api_cache_set(string $key, array $data, int $ttl): void {
         json_encode(['expires' => time() + $ttl, 'data' => $data]),
         LOCK_EX
     );
-    // Prune expired files on ~1% of writes so the directory doesn't grow forever
     if (random_int(1, 100) === 1) {
         foreach (glob(API_CACHE_DIR . '/*.json') as $f) {
             $meta = json_decode(@file_get_contents($f), true);
@@ -66,24 +65,17 @@ function tuqio_api_cache_set(string $key, array $data, int $ttl): void {
     }
 }
 
-// ─── API helper (GET) ──────────────────────────────────────────────────────
-// $ttl: cache lifetime in seconds. 0 = no cache (use for POST-driven data).
-// Default TTLs: nominees 30s, vote-bundles 300s, everything else 30s.
 function tuqio_api(string $path, int $ttl = 30): array {
-    // Derive TTL from endpoint if not overridden
     if ($ttl === 30) {
-        if (str_contains($path, '/nominees'))    $ttl = 30;
-        if (str_contains($path, '/vote-bundles'))$ttl = 300;
-        if (str_contains($path, '/vote-counts')) $ttl = 0;  // always fresh (JS handles this)
+        if (str_contains($path, '/nominees'))     $ttl = 30;
+        if (str_contains($path, '/vote-bundles')) $ttl = 300;
+        if (str_contains($path, '/vote-counts'))  $ttl = 0;
     }
-
     $cacheKey = md5($path);
-
     if ($ttl > 0) {
         $cached = tuqio_api_cache_get($cacheKey);
         if ($cached !== null) return $cached;
     }
-
     $data = [];
     foreach ([API_BASE, API_BASE_FALLBACK] as $base) {
         $ch = curl_init($base . $path);
@@ -95,7 +87,7 @@ function tuqio_api(string $path, int $ttl = 30): array {
             CURLOPT_HTTPHEADER      => ['Accept: application/json'],
             CURLOPT_SSL_VERIFYPEER  => false,
             CURLOPT_SSL_VERIFYHOST  => false,
-            CURLOPT_USERAGENT       => 'Mozilla/5.0 (compatible; PHP/8.0; +https://missmalaika.tuqiohub.africa)',
+            CURLOPT_USERAGENT       => 'Mozilla/5.0 (compatible; PHP/8.0; +https://ikwatop50.tuqiohub.africa)',
         ]);
         $body   = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -103,7 +95,6 @@ function tuqio_api(string $path, int $ttl = 30): array {
         curl_close($ch);
         if ($body && $status >= 200 && $status < 500) {
             $parsed = json_decode($body, true) ?? [];
-            // Ignore bot-protection / error responses — never cache them
             if (!empty($parsed['message']) && empty($parsed['data']) && empty($parsed['categories'])) {
                 error_log("tuqio_api blocked [{$base}{$path}]: " . ($parsed['message'] ?? ''));
                 continue;
@@ -113,15 +104,12 @@ function tuqio_api(string $path, int $ttl = 30): array {
         }
         if ($err) error_log("tuqio_api curl error [{$base}{$path}]: {$err}");
     }
-
     if ($ttl > 0 && !empty($data)) {
         tuqio_api_cache_set($cacheKey, $data, $ttl);
     }
-
     return $data;
 }
 
-// ─── API helper (POST) ─────────────────────────────────────────────────────
 function tuqio_api_post(string $path, array $data): array {
     foreach ([API_BASE, API_BASE_FALLBACK] as $base) {
         $ch = curl_init($base . $path);
@@ -134,7 +122,7 @@ function tuqio_api_post(string $path, array $data): array {
             CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
             CURLOPT_SSL_VERIFYPEER => false,
             CURLOPT_SSL_VERIFYHOST => false,
-            CURLOPT_USERAGENT      => 'MissMalaika/1.0',
+            CURLOPT_USERAGENT      => 'IkwaTop50/1.0',
         ]);
         $body   = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);

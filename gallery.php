@@ -2,7 +2,7 @@
 include 'config/config.php';
 include 'libs/App.php';
 
-// Resolve active Miss Malaika Kenya event slug dynamically
+// Resolve active IKWA Top 50 Under 40 event slug dynamically
 $_evListResp = tuqio_api('/api/public/events?client=' . CLIENT_SLUG);
 $_allEvs     = $_evListResp['data'] ?? [];
 usort($_allEvs, fn($a, $b) => strcmp($a['start_date'] ?? '9999-12-31', $b['start_date'] ?? '9999-12-31'));
@@ -21,34 +21,34 @@ $photos = $resp['photos'] ?? [];
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Photo Gallery | Miss Malaika Kenya</title>
-<meta name="description" content="Browse photos and highlights from Miss Malaika Kenya events across Kenya — awards ceremonies, conferences, summits, and community moments.">
-<meta name="keywords" content="Miss Malaika Kenya gallery, Kenya award ceremony photos, Nairobi gala photos, East Africa awards night pictures, awards event gallery Kenya, event photography Kenya, gala dinner photos, awards night Kenya, Miss Malaika Kenya 2026 photos, award ceremony highlights, entertainment awards photos Nairobi">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Photo Gallery | IKWA Top 50 Under 40</title>
+<meta name="description" content="Browse photos and highlights from IKWA Top 50 Under 40 events across Kenya — awards ceremonies, conferences, summits, and community moments.">
+<meta name="keywords" content="IKWA Top 50 Under 40 gallery, Kenya award ceremony photos, Nairobi gala photos, East Africa awards night pictures, awards event gallery Kenya, event photography Kenya, gala dinner photos, awards night Kenya, IKWA Top 50 Under 40 2026 photos, award ceremony highlights, entertainment awards photos Nairobi">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/gallery">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="Photo Gallery | Miss Malaika Kenya">
-<meta itemprop="description" content="Browse photos and highlights from Miss Malaika Kenya events across Kenya.">
+<meta itemprop="name" content="Photo Gallery | IKWA Top 50 Under 40">
+<meta itemprop="description" content="Browse photos and highlights from IKWA Top 50 Under 40 events across Kenya.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Photo Gallery | Miss Malaika Kenya">
+<meta property="og:title" content="Photo Gallery | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/gallery">
-<meta property="og:description" content="Browse photos and highlights from Miss Malaika Kenya events across Kenya.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Browse photos and highlights from IKWA Top 50 Under 40 events across Kenya.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Photo Gallery | Miss Malaika Kenya">
-<meta name="twitter:description" content="Browse photos and highlights from Miss Malaika Kenya events across Kenya.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Photo Gallery | IKWA Top 50 Under 40">
+<meta name="twitter:description" content="Browse photos and highlights from IKWA Top 50 Under 40 events across Kenya.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -57,7 +57,7 @@ $photos = $resp['photos'] ?? [];
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -67,7 +67,7 @@ $photos = $resp['photos'] ?? [];
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Photo Gallery | Miss Malaika Kenya","url":"<?= SITE_URL ?>/gallery","description":"Browse photos and highlights from Miss Malaika Kenya events."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Photo Gallery | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/gallery","description":"Browse photos and highlights from IKWA Top 50 Under 40 events."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -76,7 +76,7 @@ $photos = $resp['photos'] ?? [];
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>
@@ -172,31 +172,31 @@ $photos = $resp['photos'] ?? [];
         </div>
 
         <?php else: ?>
-        <!-- 2025 Miss Malaika Kenya Highlights — static local images -->
+        <!-- 2025 IKWA Top 50 Under 40 Highlights — static local images -->
         <?php endif; ?>
 
         <!-- ── 2025 Gala Highlights ─────────────────────────────────── -->
         <div style="margin-top:<?= !empty($photos) ? '60px' : '0' ?>;">
             <div class="sec-title text-center" style="margin-bottom:36px;">
                 <span class="title">Behind the Lens</span>
-                <h2>2025 Miss Malaika Kenya Highlights</h2>
+                <h2>2025 IKWA Top 50 Under 40 Highlights</h2>
                 <div class="separator"><span></span></div>
                 <div class="text" style="max-width:580px;margin:0 auto;color:#666;">
-                    A glimpse into the moments that made the Miss Malaika Kenya 2025 an unforgettable celebration of Kenya's entertainment excellence.
+                    A glimpse into the moments that made the IKWA Top 50 Under 40 2025 an unforgettable celebration of Kenya's entertainment excellence.
                 </div>
             </div>
             <?php
             $highlights = [
-                ['alphonce-ceo.webp',    'CEO Alphonce Mbola — Miss Malaika Kenya',          'Miss Malaika Kenya CEO addresses Kenya\'s digital leaders at the Miss Malaika Kenya 2025 event.'],
-                ['award-2.webp',         'Award Presentation Moment',                   'A proud moment as a Miss Malaika Kenya winner receives their award on stage.'],
-                ['awarding-time.webp',   'Awarding the Digital Champions',              'Award presentations during the Miss Malaika Kenya 2025 gala evening.'],
-                ['ceo-awarding.webp',    'CEO Presenting an Award',                     'The CEO of Miss Malaika Kenya presents an award to a deserving digital champion.'],
-                ['ceo-waving.webp',      'Miss Malaika Kenya Leadership',                              'Miss Malaika Kenya leadership acknowledges the audience during the gala ceremony.'],
-                ['event-lookup.webp',    'A Night to Remember',                         'Guests enjoying the Miss Malaika Kenya gala at the venue.'],
-                ['gala-moment.webp',     'Gala Highlights',                             'A memorable moment captured at the Miss Malaika Kenya 2025 Gala evening.'],
-                ['speaker.webp',         'Keynote Speaker',                             'An inspiring keynote address at the Miss Malaika Kenya 2025.'],
-                ['team.webp',            'The Miss Malaika Kenya Team',                                'The Miss Malaika Kenya team — the people behind the celebrations.'],
-                ['event-overview.webp',  'Miss Malaika Kenya Gala Night',                      'An overview of the Miss Malaika Kenya 2025 venue packed with Kenya\'s digital leaders.'],
+                ['alphonce-ceo.webp',    'CEO Alphonce Mbola — IKWA Top 50 Under 40',          'IKWA Top 50 Under 40 CEO addresses Kenya\'s digital leaders at the IKWA Top 50 Under 40 2025 event.'],
+                ['award-2.webp',         'Award Presentation Moment',                   'A proud moment as a IKWA Top 50 Under 40 winner receives their award on stage.'],
+                ['awarding-time.webp',   'Awarding the Digital Champions',              'Award presentations during the IKWA Top 50 Under 40 2025 gala evening.'],
+                ['ceo-awarding.webp',    'CEO Presenting an Award',                     'The CEO of IKWA Top 50 Under 40 presents an award to a deserving digital champion.'],
+                ['ceo-waving.webp',      'IKWA Top 50 Under 40 Leadership',                              'IKWA Top 50 Under 40 leadership acknowledges the audience during the gala ceremony.'],
+                ['event-lookup.webp',    'A Night to Remember',                         'Guests enjoying the IKWA Top 50 Under 40 gala at the venue.'],
+                ['gala-moment.webp',     'Gala Highlights',                             'A memorable moment captured at the IKWA Top 50 Under 40 2025 Gala evening.'],
+                ['speaker.webp',         'Keynote Speaker',                             'An inspiring keynote address at the IKWA Top 50 Under 40 2025.'],
+                ['team.webp',            'The IKWA Top 50 Under 40 Team',                                'The IKWA Top 50 Under 40 team — the people behind the celebrations.'],
+                ['event-overview.webp',  'IKWA Top 50 Under 40 Gala Night',                      'An overview of the IKWA Top 50 Under 40 2025 venue packed with Kenya\'s digital leaders.'],
             ];
             ?>
             <div class="row gallery-items">

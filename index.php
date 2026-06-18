@@ -6,7 +6,7 @@ $blogResp  = tuqio_api('/api/public/blog');
 $blogPosts = array_slice($blogResp['data'] ?? [], 0, 3);
 
 // ── All Baraka events — driven by client param, no hardcoding ──────────
-$_evListResp  = tuqio_api('/api/public/events?client=miss-malaika-kenya');
+$_evListResp  = tuqio_api('/api/public/events?client=ikwa-top-50-under-40');
 $_allDfaEvs   = $_evListResp['data'] ?? [];
 // Sort by start_date ascending (soonest first)
 usort($_allDfaEvs, fn($a,$b) => strcmp($a['start_date'] ?? '9999-12-31', $b['start_date'] ?? '9999-12-31'));
@@ -101,34 +101,34 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Miss Malaika Kenya — African Heritage, Pride and Diversity</title>
-<meta name="description" content="The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact. Celebrating entertainment excellence across Business of the Year, Person of the Year, and more.">
-<meta name="keywords" content="Miss Malaika Kenya, online excellence awards Kenya, business of the year Kenya, person of the year awards, social media awards Kenya, website awards Africa, East Africa awards 2026, Nairobi gala dinner, community impact awards Kenya, online presence awards, entertainment awards Kenya, brands awards Kenya, Nairobi awards ceremony, best in Kenya awards">
-<meta name="author" content="Miss Malaika Kenya">
+<title>IKWA Top 50 Under 40 Women in Business 2026 | Independent Kenya Women Awards</title>
+<meta name="description" content="IKWA Top 50 Under 40 recognises Kenya's most inspiring women entrepreneurs, executives and leaders under 40 years old. Vote for your champion, explore 28 award categories, and celebrate women shaping Kenya's business future. Voting opens August 2026.">
+<meta name="keywords" content="IKWA Top 50 Under 40, independent Kenya women awards, women in business Kenya, top women entrepreneurs Kenya, women under 40 awards Kenya, best female CEO Kenya, women business leaders Nairobi, Kenya women awards 2026, women awards gala Nairobi, vote for women in business, IKWA awards 2026, women excellence awards East Africa">
+<meta name="author" content="Independent Kenya Women Awards">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="Miss Malaika Kenya">
-<meta itemprop="description" content="The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact.">
+<meta itemprop="name" content="IKWA Top 50 Under 40 Women in Business">
+<meta itemprop="description" content="IKWA Top 50 Under 40 celebrates Kenya's most dynamic women entrepreneurs and business leaders under 40. Vote for your champion across 28 award categories.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Miss Malaika Kenya — African Heritage, Pride and Diversity">
+<meta property="og:title" content="IKWA Top 50 Under 40 Women in Business 2026">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/">
-<meta property="og:description" content="The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Recognising Kenya's most inspiring women under 40 across business, entrepreneurship, innovation and leadership. Vote now — Voting opens August 2026.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Miss Malaika Kenya — African Heritage, Pride and Diversity">
-<meta name="twitter:description" content="The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="IKWA Top 50 Under 40 Women in Business 2026">
+<meta name="twitter:description" content="Vote for Kenya's most inspiring women entrepreneurs and leaders under 40. IKWA Top 50 Under 40 — Voting opens August 2026.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -137,22 +137,22 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact.","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"],"potentialAction":[{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/","description":"Kenya's premier online excellence awards platform."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/events","description":"Browse upcoming award events."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/vote","description":"Cast your vote for nominees."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/nominate","description":"Submit a nomination."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/ticket","description":"Buy event tickets."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/categories","description":"Browse award categories."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/blog","description":"Read awards news and articles."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/about","description":"Learn about Miss Malaika Kenya."},{"@type":"ReadAction","target":"https://missmalaika.tuqiohub.africa/contact","description":"Contact us."}]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon.svg","name":"Independent Kenya Women Awards — Top 50 Under 40","url":"<?= SITE_URL ?>","description":"IKWA Top 50 Under 40 celebrates Kenya's most dynamic women entrepreneurs and business leaders under 40 years old across 28 award categories.","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"],"potentialAction":[{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/","description":"IKWA Top 50 Under 40 Women in Business awards platform."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/events","description":"Browse upcoming award events."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/nominees","description":"View nominees and cast your vote."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/nominate","description":"Submit a nomination."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/tickets","description":"Buy gala night tickets."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/categories","description":"Browse the 28 award categories."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/blog","description":"Read awards news and articles."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/about","description":"Learn about IKWA Top 50 Under 40."},{"@type":"ReadAction","target":"https://ikwatop50.tuqiohub.africa/contact","description":"Contact us."}]}
 </script>
 
 <!-- JSON-LD: WebSite -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"The Miss Malaika Kenya recognises and rewards companies, businesses, individuals, icons, experts, organisations and brands that have a good online presence and create an online impact.","potentialAction":{"@type":"SearchAction","target":"<?= SITE_URL ?>/events?q={search_term_string}","query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"IKWA Top 50 Under 40 Women in Business","url":"<?= SITE_URL ?>","description":"Recognising Kenya's most inspiring women entrepreneurs and leaders under 40 across 28 award categories. Voting opens August 2026.","potentialAction":{"@type":"SearchAction","target":"<?= SITE_URL ?>/events?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
 
 <!-- JSON-LD: ImageObject -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"ImageObject","@id":"https://missmalaika.tuqiohub.africa/#primaryimage","inLanguage":"en-US","url":"<?= OG_IMAGE ?>","contentUrl":"<?= OG_IMAGE ?>","width":1200,"height":630}
+{"@context":"https://schema.org/","@type":"ImageObject","@id":"https://ikwatop50.tuqiohub.africa/#primaryimage","inLanguage":"en-US","url":"<?= OG_IMAGE ?>","contentUrl":"<?= OG_IMAGE ?>","width":1200,"height":630}
 </script>
 
 <!-- JSON-LD: WebSite + ItemList -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://missmalaika.tuqiohub.africa/#website","url":"https://missmalaika.tuqiohub.africa/","name":"Miss Malaika Kenya","inLanguage":"en-US","alternateName":"Miss Malaika Kenya — African Heritage, Pride and Diversity in Kenya"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Events","url":"https://missmalaika.tuqiohub.africa/events"},{"@type":"ListItem","position":2,"name":"Vote","url":"https://missmalaika.tuqiohub.africa/vote"},{"@type":"ListItem","position":3,"name":"Nominate","url":"https://missmalaika.tuqiohub.africa/nominate"},{"@type":"ListItem","position":4,"name":"Tickets","url":"https://missmalaika.tuqiohub.africa/ticket"},{"@type":"ListItem","position":5,"name":"Categories","url":"https://missmalaika.tuqiohub.africa/categories"},{"@type":"ListItem","position":6,"name":"Blog","url":"https://missmalaika.tuqiohub.africa/blog"},{"@type":"ListItem","position":7,"name":"Gallery","url":"https://missmalaika.tuqiohub.africa/gallery"},{"@type":"ListItem","position":8,"name":"Sponsors","url":"https://missmalaika.tuqiohub.africa/sponsors"},{"@type":"ListItem","position":9,"name":"About","url":"https://missmalaika.tuqiohub.africa/about"},{"@type":"ListItem","position":10,"name":"Contact","url":"https://missmalaika.tuqiohub.africa/contact"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ikwatop50.tuqiohub.africa/#website","url":"https://ikwatop50.tuqiohub.africa/","name":"IKWA Top 50 Under 40","inLanguage":"en-US","alternateName":"Independent Kenya Women Awards Top 50 Under 40 Women in Business 2026"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Events","url":"https://ikwatop50.tuqiohub.africa/events"},{"@type":"ListItem","position":2,"name":"Nominees","url":"https://ikwatop50.tuqiohub.africa/nominees"},{"@type":"ListItem","position":3,"name":"Nominate","url":"https://ikwatop50.tuqiohub.africa/nominate"},{"@type":"ListItem","position":4,"name":"Tickets","url":"https://ikwatop50.tuqiohub.africa/tickets"},{"@type":"ListItem","position":5,"name":"Categories","url":"https://ikwatop50.tuqiohub.africa/categories"},{"@type":"ListItem","position":6,"name":"Blog","url":"https://ikwatop50.tuqiohub.africa/blog"},{"@type":"ListItem","position":7,"name":"Gallery","url":"https://ikwatop50.tuqiohub.africa/gallery"},{"@type":"ListItem","position":8,"name":"About","url":"https://ikwatop50.tuqiohub.africa/about"},{"@type":"ListItem","position":9,"name":"Contact","url":"https://ikwatop50.tuqiohub.africa/contact"}]}]}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -161,7 +161,7 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <link href="<?= SITE_URL ?>/assets/css/color-switcher-design.css" rel="stylesheet">
@@ -187,7 +187,7 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
         <div class="banner-carousel owl-carousel owl-theme">
 
-            <!-- Slide 1: Miss Malaika Kenya 2026 Gala -->
+            <!-- Slide 1: IKWA Top 50 Under 40 -->
 
             <div class="slide-item slide-bg-1">
 
@@ -195,11 +195,11 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
                     <div class="content-box">
 
-                        <span class="title animate-1">Miss Malaika Kenya 2026 — Kenya National Theatre, Harry Thuku Road</span>
+                        <span class="title animate-1">IKWA Top 50 Under 40 Women in Business 2026</span>
 
-                        <h2 class="animate-2">Celebrating Talent, <br>Culture &amp; Excellence</h2>
+                        <h2 class="animate-2">Celebrating Kenya's <br>Most Powerful Women Under 40</h2>
 
-                        <div class="text animate-3">Miss Malaika Kenya — honouring the best in entertainment, media, events &amp; humanitarian service across 21 award categories</div>
+                        <div class="text animate-3">The Independent Kenya Women Awards honours the most dynamic women entrepreneurs, executives and leaders shaping Kenya's future across 28 award categories</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">View Nominees</span></a>
@@ -220,15 +220,15 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
                     <div class="content-box">
 
-                        <span class="title animate-1">Nominations Open</span>
+                        <span class="title animate-1">Nominations Are Open</span>
 
-                        <h2 class="animate-2">Your Vote <br>Decides the Winner</h2>
+                        <h2 class="animate-2">Know a Woman <br>Changing the Game?</h2>
 
-                        <div class="text animate-3">Voting is open. 21 categories celebrating Kenya's finest artists, MCs, DJs, producers, photographers &amp; more — vote now</div>
+                        <div class="text animate-3">Nominate a woman under 40 who is leading, innovating and inspiring across business, entrepreneurship, technology, creative arts and more — 28 categories, one champion</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominate" class="theme-btn btn-style-two"><span class="btn-title">Nominate Now</span></a>
-                            <a href="<?= SITE_URL ?>/about" class="theme-btn btn-style-one"><span class="btn-title">Browse Categories</span></a>
+                            <a href="<?= SITE_URL ?>/categories" class="theme-btn btn-style-one"><span class="btn-title">Browse Categories</span></a>
                         </div>
 
                     </div>
@@ -237,7 +237,7 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
             </div>
 
-            <!-- Slide 3: Vote & Tickets -->
+            <!-- Slide 3: Vote & Gala Night -->
 
             <div class="slide-item slide-bg-3">
 
@@ -245,11 +245,11 @@ $_vC         = !empty($galaEvent['voting_closes_at']) ? strtotime($galaEvent['vo
 
                     <div class="content-box">
 
-                        <span class="title animate-1">The Stage is Set</span>
+                        <span class="title animate-1">Voting Opens August 2026</span>
 
-                        <h2 class="animate-2">The Stage is Set. <br>The Vote is Yours.</h2>
+                        <h2 class="animate-2">Your Vote Puts Her <br>on the Stage.</h2>
 
-                        <div class="text animate-3">June 27, 2026 — Miss Malaika Kenya Gala Night at Kenya National Theatre, Harry Thuku Road. Tickets from KES 1,500. Book yours now</div>
+                        <div class="text animate-3">Cast your votes from August 2026 and join us at the IKWA Gala Night in October 2026 — an electrifying celebration of women who lead, build and inspire across Kenya</div>
 
                         <div class="btn-box animate-5">
                             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two"><span class="btn-title">Vote Now</span></a>
@@ -295,7 +295,7 @@ $_spotCatCount = count($allCategories);
     <div class="auto-container">
         <div class="sec-title text-center">
             <span class="sub-title">The Flagship Event</span>
-            <h2><?= htmlspecialchars($galaEvent['name'] ?? 'Miss Malaika Kenya') ?></h2>
+            <h2><?= htmlspecialchars($galaEvent['name'] ?? 'IKWA Top 50 Under 40') ?></h2>
             <span class="divider"></span>
         </div>
         <div class="row align-items-center" style="margin-top:20px;">
@@ -331,7 +331,7 @@ $_spotCatCount = count($allCategories);
                 <?php if ($_venueStr || $_galaDate): ?>
                 <span class="sub-title" style="font-size:.78rem;color:#FDD25B;font-weight:700;text-transform:uppercase;letter-spacing:2px;"><?= htmlspecialchars(implode(' · ', array_filter([$_venueStr, $_galaDate]))) ?></span>
                 <?php endif; ?>
-                <h3 style="font-size:2rem;font-weight:800;color:var(--dfa-primary);margin:10px 0;"><?= htmlspecialchars($galaEvent['name'] ?? 'Miss Malaika Kenya') ?></h3>
+                <h3 style="font-size:2rem;font-weight:800;color:var(--dfa-primary);margin:10px 0;"><?= htmlspecialchars($galaEvent['name'] ?? 'IKWA Top 50 Under 40') ?></h3>
                 <?php if (!empty($galaEvent['tagline'])): ?>
                 <p style="font-size:1.05rem;color:#FDD25B;font-style:italic;margin-bottom:14px;"><?= htmlspecialchars($galaEvent['tagline']) ?></p>
                 <?php endif; ?>
@@ -396,7 +396,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
             <span class="sub-title">More Awards</span>
             <h2 style="font-size:2rem;">Also Open Now</h2>
             <span class="divider"></span>
-            <p style="color:#777;max-width:480px;margin:10px auto 0;font-size:.92rem;">More Miss Malaika Kenya are live — cast your vote or submit a nomination.</p>
+            <p style="color:#777;max-width:480px;margin:10px auto 0;font-size:.92rem;">More IKWA Top 50 Under 40 are live — cast your vote or submit a nomination.</p>
         </div>
 
         <div class="row justify-content-center">
@@ -859,7 +859,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
 <section style="padding:80px 0;background:#fff;">
     <div class="auto-container">
         <div class="sec-title text-center" style="margin-bottom:40px;">
-            <span class="sub-title">Miss Malaika Kenya Gala 2026 &mdash; Nairobi</span>
+            <span class="sub-title">IKWA Top 50 Under 40 Gala 2026 &mdash; Nairobi</span>
             <h2>Secure Your Seat</h2>
             <span class="divider"></span>
             <p style="color:#666;max-width:520px;margin:10px auto 0;">Join us for an extraordinary evening celebrating entertainment excellence. Choose a ticket that fits your experience.</p>
@@ -959,7 +959,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
     <div class="auto-container">
         <div class="sec-title text-center">
             <span class="sub-title">Simple Steps</span>
-            <h2>How Miss Malaika Kenya Works</h2>
+            <h2>How IKWA Top 50 Under 40 Works</h2>
             <span class="divider"></span>
         </div>
         <div class="row">
@@ -969,7 +969,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                         <div class="icon"><span class="flaticon-calendar-1"></span></div>
                     </div>
                     <h4>1. Browse the Nominees</h4>
-                    <p>Explore all categories and the talented artists shortlisted for Miss Malaika Kenya 2026. Find your favourites across 9 award categories.</p>
+                    <p>Explore all categories and the talented artists shortlisted for IKWA Top 50 Under 40 2026. Find your favourites across 28 award categories.</p>
                     <a href="<?= SITE_URL ?>/nominees" class="read-more">View Nominees <span class="fa fa-arrow-right"></span></a>
                 </div>
             </div>
@@ -989,7 +989,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                         <div class="icon"><span class="flaticon-trophy-1"></span></div>
                     </div>
                     <h4>3. Celebrate the Winners</h4>
-                    <p>Join us at the Miss Malaika Kenya Gala on June 27, 2026 at the Kenya National Theatre, Harry Thuku Road — a landmark celebration of innovation, creativity, and cultural and entertainment excellence in Kenya.</p>
+                    <p>Join us at the IKWA Top 50 Under 40 Gala on October 2026 at the Nairobi, Kenya — a landmark celebration of innovation, creativity, and cultural and entertainment excellence in Kenya.</p>
                     <a href="<?= SITE_URL ?>/tickets" class="read-more">Get Tickets <span class="fa fa-arrow-right"></span></a>
                 </div>
             </div>
@@ -1005,7 +1005,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
 <section class="schedule-section" style="background:#f9fafb;padding:80px 0;">
     <div class="auto-container">
         <div class="sec-title text-center">
-            <span class="sub-title">June 27, 2026 &mdash; Kenya National Theatre, Harry Thuku Road, Nairobi</span>
+            <span class="sub-title">October 2026 &mdash; Nairobi, Kenya, Nairobi</span>
             <h2>Gala Evening Programme</h2>
             <span class="divider"></span>
         </div>
@@ -1063,7 +1063,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
         </div>
         <?php endforeach; ?>
         <div class="text-center" style="margin-top:32px;">
-            <a href="<?= SITE_URL ?>/event-detail?slug=miss-malaika-kenya-2026" class="theme-btn btn-style-one">
+            <a href="<?= SITE_URL ?>/event-detail?slug=ikwa-top-50-under-40-2026" class="theme-btn btn-style-one">
                 <span class="btn-title">Full Event Details</span>
             </a>
         </div>
@@ -1078,7 +1078,7 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
     <div class="auto-container">
         <div class="sec-title">
             <span class="sub-title">News &amp; Insights</span>
-            <h2>Miss Malaika Kenya News &amp; Updates</h2>
+            <h2>IKWA Top 50 Under 40 News &amp; Updates</h2>
             <span class="divider"></span>
         </div>
         <div class="row">
@@ -1107,9 +1107,9 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
                     <div class="lower-content">
                         <div class="author">
                             <figure class="thumb">
-                                <img src="<?= SITE_URL ?>/assets/images/logo/dfa-logo.svg" alt="Miss Malaika Kenya" style="background:#FDD25B; object-fit:contain; border-radius:50%; padding:2px;">
+                                <img src="<?= SITE_URL ?>/assets/images/logo/ikwa-top50-logo.svg" alt="IKWA Top 50 Under 40" style="background:#FDD25B; object-fit:contain; border-radius:50%; padding:2px;">
                             </figure>
-                            <h5 class="name">Miss Malaika Kenya</h5>
+                            <h5 class="name">IKWA Top 50 Under 40</h5>
                         </div>
                         <h4><a href="<?= SITE_URL ?>/blog-single?slug=<?= urlencode($post['slug']) ?>"><?= htmlspecialchars(mb_strimwidth($post['title'], 0, 65, '…')) ?></a></h4>
                         <?php if (!empty($post['excerpt'])): ?>
@@ -1138,10 +1138,10 @@ $_oeSlice    = array_slice($otherEvents, ($_oePage-1)*$_oePerPage, $_oePerPage);
 <section style="padding:70px 0 80px;background:#fff;border-top:1px solid #f0f0f0;">
     <div class="auto-container">
         <div class="sec-title text-center" style="margin-bottom:10px;">
-            <span class="sub-title">Miss Malaika Kenya Gala 2026</span>
+            <span class="sub-title">IKWA Top 50 Under 40 Gala 2026</span>
             <h2>Sponsors &amp; Partners</h2>
             <span class="divider"></span>
-            <p style="color:#777;max-width:520px;margin:10px auto 0;">We are grateful to the organisations making Miss Malaika Kenya 2026 possible.</p>
+            <p style="color:#777;max-width:520px;margin:10px auto 0;">We are grateful to the organisations making IKWA Top 50 Under 40 2026 possible.</p>
         </div>
 
         <!-- Carousel strip -->

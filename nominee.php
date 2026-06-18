@@ -3,7 +3,7 @@ include 'config/config.php';
 include 'libs/App.php';
 
 $nomineeSlug = trim($_GET['slug'] ?? '');
-$eventSlug   = trim($_GET['event'] ?? 'miss-malaika-kenya-2026');
+$eventSlug   = trim($_GET['event'] ?? 'ikwa-top-50-under-40-2026');
 
 if (!$nomineeSlug) {
     header('Location: ' . SITE_URL . '/nominees?event=' . urlencode($eventSlug));
@@ -48,11 +48,11 @@ if (!$nominee || !isset($nominee['name'])) {
 $votingIsOpen  = (bool) ($event['voting_is_open'] ?? false);
 $voteBundleUrl = SITE_URL . '/vote-bundle?event=' . urlencode($eventSlug);
 
-$pageTitle = htmlspecialchars($nominee['name']) . ' | Miss Malaika Kenya';
+$pageTitle = htmlspecialchars($nominee['name']) . ' | IKWA Top 50 Under 40';
 $ogImage   = !empty($nominee['image']) ? $nominee['image'] : OG_IMAGE;
 
 $shareUrl  = SITE_URL . '/nominee?slug=' . urlencode($nomineeSlug) . '&event=' . urlencode($eventSlug);
-$shareText = 'Vote for ' . $nominee['name'] . ' at Miss Malaika Kenya 2026!';
+$shareText = 'Vote for ' . $nominee['name'] . ' at IKWA Top 50 Under 40 2026!';
 
 $socialLinks = $nominee['social_links'] ?? [];
 $votesCount  = (int) ($nominee['votes_count'] ?? 0);
@@ -70,25 +70,25 @@ $nomCatName = htmlspecialchars($cat['name'] ?? 'Award Nominee');
 <!-- SEO -->
 <title><?= $pageTitle ?></title>
 <meta name="description" content="<?= $nomSeoDesc ?>">
-<meta name="keywords" content="<?= htmlspecialchars($nominee['name']) ?>, Miss Malaika Kenya, Kenya award nominee, vote <?= htmlspecialchars($nominee['name']) ?>, <?= $nomCatName ?>, nominated Kenya, award nominee East Africa, Miss Malaika Kenya 2026, online excellence Kenya">
-<meta name="author" content="Miss Malaika Kenya">
+<meta name="keywords" content="<?= htmlspecialchars($nominee['name']) ?>, IKWA Top 50 Under 40, Kenya award nominee, vote <?= htmlspecialchars($nominee['name']) ?>, <?= $nomCatName ?>, nominated Kenya, award nominee East Africa, IKWA Top 50 Under 40 2026, online excellence Kenya">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= $nomSeoUrl ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="<?= htmlspecialchars($nominee['name']) ?> — Miss Malaika Kenya">
+<meta property="og:title" content="<?= htmlspecialchars($nominee['name']) ?> — IKWA Top 50 Under 40">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= $nomSeoUrl ?>">
 <meta property="og:description" content="<?= $nomSeoDesc ?>">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="<?= htmlspecialchars($nominee['name']) ?> — Miss Malaika Kenya">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="<?= htmlspecialchars($nominee['name']) ?> — IKWA Top 50 Under 40">
 <meta name="twitter:description" content="<?= $nomSeoDesc ?>">
 <meta name="twitter:image" content="<?= htmlspecialchars($ogImage) ?>">
 
@@ -98,7 +98,7 @@ $nomCatName = htmlspecialchars($cat['name'] ?? 'Award Nominee');
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Miss Malaika Kenya recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"IKWA Top 50 Under 40 recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -118,7 +118,7 @@ $nomCatName = htmlspecialchars($cat['name'] ?? 'Award Nominee');
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>

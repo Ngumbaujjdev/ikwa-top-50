@@ -18,12 +18,12 @@
                     <div class="footer-widget about-widget">
                         <div class="logo" style="margin-bottom:20px;">
                             <a href="<?php echo SITE_URL; ?>/">
-                                <img src="<?php echo SITE_URL; ?>/assets/images/logo/dfa-logo-white.svg"
-                                     alt="Miss Malaika Kenya" style="max-height:70px;width:auto;">
+                                <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg"
+                                     alt="IKWA Top 50 Under 40" style="max-height:70px;width:auto;">
                             </a>
                         </div>
                         <p style="color:rgba(255,255,255,0.72);font-size:0.95rem;line-height:1.8;margin-bottom:20px;">
-                            Miss Malaika Kenya celebrates African heritage, pride and diversity through beauty and talent. Organised by HTC Models KE — the Grand Finale takes place June 27, 2026 at Kenya National Theatre.
+                            IKWA Top 50 Under 40 Women in Business recognises Kenya's most inspiring women entrepreneurs and leaders under 40. Hosted by the Independent Kenya Women Awards — celebrating excellence, ambition, and impact.
                         </p>
                         <ul class="social-icon-two" style="list-style:none;padding:0;display:flex;gap:10px;flex-wrap:wrap;">
                             <?php
@@ -103,7 +103,7 @@
 
                         <!-- CTA block -->
                         <div style="margin-top:24px;background:rgba(253,210,91,0.15);border:1px solid rgba(253,210,91,0.3);border-radius:8px;padding:16px;text-align:center;">
-                            <p style="color:#fff;font-size:.85rem;margin-bottom:10px;">June 27, 2026 — Kenya National Theatre, Nairobi. Tickets from KES 1,500.</p>
+                            <p style="color:#fff;font-size:.85rem;margin-bottom:10px;">Voting opens August 2026. Gala Night in October 2026. Get your vote bundle today!</p>
                             <a href="<?php echo SITE_URL; ?>/tickets"
                                class="theme-btn btn-style-one"
                                style="font-size:.8rem;padding:8px 18px;">
@@ -121,8 +121,8 @@
                             <li style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;">
                                 <span style="color:#FDD25B;font-size:18px;margin-top:2px;min-width:20px;"><i class="flaticon-location"></i></span>
                                 <div>
-                                    <span style="color:rgba(255,255,255,0.75);font-size:.9rem;line-height:1.6;">Kenya National Theatre (Ukumbi Mdogo), Harry Thuku Road, Nairobi</span><br>
-                                    <span style="color:rgba(255,255,255,0.45);font-size:.8rem;">Grand Finale — June 27, 2026</span>
+                                    <span style="color:rgba(255,255,255,0.75);font-size:.9rem;line-height:1.6;">Nairobi, Kenya</span><br>
+                                    <span style="color:rgba(255,255,255,0.45);font-size:.8rem;">Gala Night — October 2026 (Venue TBA)</span>
                                 </div>
                             </li>
                             <li style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;">
@@ -165,7 +165,7 @@
         <div class="auto-container">
             <div class="inner-container">
                 <div class="copyright-text">
-                    <p>&copy; <?php echo date('Y'); ?> <a href="<?php echo SITE_URL; ?>/">Miss Malaika Kenya</a>. All Rights Reserved.</p>
+                    <p>&copy; <?php echo date('Y'); ?> <a href="<?php echo SITE_URL; ?>/">IKWA Top 50 Under 40</a>. All Rights Reserved.</p>
                 </div>
             </div>
         </div>

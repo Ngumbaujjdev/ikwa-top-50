@@ -8,7 +8,7 @@ if (!isset($_SESSION[$_navCacheKey])) {
     $navAll  = array_values(array_filter($navAll, function($e) {
         $slug = $e['slug'] ?? '';
         $org  = $e['organizer_slug'] ?? $e['client_slug'] ?? '';
-        return str_contains($slug, 'malaika') || str_contains($org, 'malaika') || $org === CLIENT_SLUG || $org === '';
+        return str_contains($slug, 'ikwa-top-50') || str_contains($org, 'ikwa-top-50') || $org === CLIENT_SLUG || $org === '';
     }));
     $_SESSION[$_navCacheKey] = $navAll;
     // Clear old cache keys
@@ -29,8 +29,8 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
             <div class="logo-box">
                 <div class="logo">
                     <a href="<?php echo SITE_URL; ?>/">
-                        <img src="<?php echo SITE_URL; ?>/assets/images/logo/dfa-logo.svg"
-                             alt="Miss Malaika Kenya" title="Miss Malaika Kenya"
+                        <img src="<?php echo SITE_URL; ?>/assets/images/logo/ikwa-top50-logo.svg"
+                             alt="IKWA Top 50 Under 40" title="IKWA Top 50 Under 40"
                              style="height:70px; width:auto; display:block;">
                     </a>
                 </div>
@@ -133,7 +133,7 @@ $_navUpcoming = array_slice(array_values($_navUpcoming), 0, 5);
 
                             <li class="dropdown"><a href="#">About</a>
                                 <ul>
-                                    <li><a href="<?php echo SITE_URL; ?>/about">About Miss Malaika Kenya</a></li>
+                                    <li><a href="<?php echo SITE_URL; ?>/about">About IKWA Top 50 Under 40 Women in Business</a></li>
                                     <li><a href="<?php echo SITE_URL; ?>/faq">FAQ</a></li>
                                     <li><a href="<?php echo SITE_URL; ?>/contact">Contact</a></li>
                                 </ul>

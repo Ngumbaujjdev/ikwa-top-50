@@ -122,7 +122,7 @@ $ordinals = ['','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
 
 <?php
 $seoTitle = htmlspecialchars($event['name'] ?? 'Event');
-$seoDesc  = htmlspecialchars(strip_tags($event['tagline'] ?? $event['short_description'] ?? 'Discover event details, schedule, tickets, nominees and more on Miss Malaika Kenya.'));
+$seoDesc  = htmlspecialchars(strip_tags($event['tagline'] ?? $event['short_description'] ?? 'Discover event details, schedule, tickets, nominees and more on IKWA Top 50 Under 40.'));
 $seoDesc  = mb_strimwidth($seoDesc, 0, 160, '...');
 $seoSlug  = urlencode($slug);
 $seoImg   = !empty($event['banner_image']) ? API_STORAGE . $event['banner_image'] : OG_IMAGE;
@@ -130,20 +130,20 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 ?>
 
 <!-- SEO -->
-<title><?= $seoTitle ?> | Miss Malaika Kenya</title>
+<title><?= $seoTitle ?> | IKWA Top 50 Under 40</title>
 <meta name="description" content="<?= $seoDesc ?>">
-<meta name="keywords" content="<?= $seoTitle ?>, Kenya event, Miss Malaika Kenya, event schedule, tickets Kenya, nominations">
-<meta name="author" content="Miss Malaika Kenya">
+<meta name="keywords" content="<?= $seoTitle ?>, Kenya event, IKWA Top 50 Under 40, event schedule, tickets Kenya, nominations">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= $seoUrl ?>">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="<?= $seoTitle ?> | Miss Malaika Kenya">
+<meta itemprop="name" content="<?= $seoTitle ?> | IKWA Top 50 Under 40">
 <meta itemprop="description" content="<?= $seoDesc ?>">
 <meta itemprop="image" content="<?= $seoImg ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="<?= $seoTitle ?> | Miss Malaika Kenya">
+<meta property="og:title" content="<?= $seoTitle ?> | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= $seoImg ?>">
 <meta property="og:image:type" content="image/jpeg">
@@ -151,12 +151,12 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= $seoUrl ?>">
 <meta property="og:description" content="<?= $seoDesc ?>">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="<?= $seoTitle ?> | Miss Malaika Kenya">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="<?= $seoTitle ?> | IKWA Top 50 Under 40">
 <meta name="twitter:description" content="<?= $seoDesc ?>">
 <meta name="twitter:image" content="<?= $seoImg ?>">
 
@@ -166,7 +166,7 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.facebook.com/missmalaika","https://www.instagram.com/missmalaika/","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.facebook.com/independentkenyawomanawards","https://www.instagram.com/independentkenyawomenawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -176,7 +176,7 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 
 <!-- JSON-LD: Event -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"<?= addslashes($event['name'] ?? '') ?>","url":"<?= $seoUrl ?>","description":"<?= addslashes($seoDesc) ?>","image":"<?= $seoImg ?>","startDate":"<?= $event['start_date'] ?? '' ?>","endDate":"<?= $event['end_date'] ?? $event['start_date'] ?? '' ?>","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"<?= addslashes($event['venue_name'] ?? 'Nairobi, Kenya') ?>","address":{"@type":"PostalAddress","addressLocality":"<?= addslashes($event['venue_city'] ?? 'Nairobi') ?>","addressCountry":"KE"}},"organizer":{"@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>"}}
+{"@context":"https://schema.org","@type":"Event","name":"<?= addslashes($event['name'] ?? '') ?>","url":"<?= $seoUrl ?>","description":"<?= addslashes($seoDesc) ?>","image":"<?= $seoImg ?>","startDate":"<?= $event['start_date'] ?? '' ?>","endDate":"<?= $event['end_date'] ?? $event['start_date'] ?? '' ?>","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"<?= addslashes($event['venue_name'] ?? 'Nairobi, Kenya') ?>","address":{"@type":"PostalAddress","addressLocality":"<?= addslashes($event['venue_city'] ?? 'Nairobi') ?>","addressCountry":"KE"}},"organizer":{"@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>"}}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -186,7 +186,7 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
@@ -371,7 +371,7 @@ $seoUrl   = SITE_URL . '/event-detail?slug=' . $seoSlug;
                     <img src="<?= htmlspecialchars($banner) ?>"
                          alt="<?= htmlspecialchars($event['name']) ?>"
                          style="width:100%;height:auto;display:block;"
-                         onerror="this.outerHTML='<div style=\'width:100%;height:420px;border-radius:12px;background:linear-gradient(135deg,var(--dfa-primary) 0%,var(--dfa-primary-dark) 60%,var(--dfa-gold) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;\'><i class=\'fas fa-ticket-alt\' style=\'font-size:3rem;color:rgba(255,255,255,.35);\'></i><span style=\'color:rgba(255,255,255,.5);font-size:.85rem;letter-spacing:1px;text-transform:uppercase;\'>Miss Malaika Kenya</span></div>'">
+                         onerror="this.outerHTML='<div style=\'width:100%;height:420px;border-radius:12px;background:linear-gradient(135deg,var(--dfa-primary) 0%,var(--dfa-primary-dark) 60%,var(--dfa-gold) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;\'><i class=\'fas fa-ticket-alt\' style=\'font-size:3rem;color:rgba(255,255,255,.35);\'></i><span style=\'color:rgba(255,255,255,.5);font-size:.85rem;letter-spacing:1px;text-transform:uppercase;\'>IKWA Top 50 Under 40</span></div>'">
                     <div style="position:absolute;top:16px;left:16px;">
                         <span style="background:<?= $phaseBadge[1] ?>;color:#fff;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.8px;"><?= $phaseBadge[0] ?></span>
                     </div>

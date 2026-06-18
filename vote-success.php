@@ -41,7 +41,7 @@ if ($nominee && !empty($nominee['id'])) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Votes Cast! | Miss Malaika Kenya</title>
+<title>Votes Cast! | IKWA Top 50 Under 40</title>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/responsive.css" rel="stylesheet">
@@ -225,8 +225,8 @@ if ($nominee && !empty($nominee['id'])) {
             <!-- Share -->
             <?php
             $shareText = $nominee
-                ? 'I just voted for ' . $nominee['name'] . ($event ? ' at ' . $event['name'] : '') . '! Cast your votes on Miss Malaika Kenya.'
-                : 'I just voted on Miss Malaika Kenya! Cast your votes too.';
+                ? 'I just voted for ' . $nominee['name'] . ($event ? ' at ' . $event['name'] : '') . '! Cast your votes on IKWA Top 50 Under 40.'
+                : 'I just voted on IKWA Top 50 Under 40! Cast your votes too.';
             $shareUrl  = SITE_URL . ($eventSlug ? '/nominees?event=' . urlencode($eventSlug) : '/events');
             $shareEnc  = urlencode($shareText . ' ' . $shareUrl);
             ?>

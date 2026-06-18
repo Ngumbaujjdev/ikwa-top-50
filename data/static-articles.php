@@ -8,21 +8,21 @@ $STATIC_ARTICLES = [
 
     [
         'slug'         => 'miss-malaika-kenya-kenya-2026-everything-you-need-to-know',
-        'title'        => 'Miss Malaika Kenya 2026: Everything You Need to Know',
-        'excerpt'      => 'The inaugural Miss Malaika Kenya gala is almost here. Voting, tickets, venue — here is your complete guide to the biggest celebration of Kenyan talent in 2026.',
+        'title'        => 'IKWA Top 50 Under 40 2026: Everything You Need to Know',
+        'excerpt'      => 'The inaugural IKWA Top 50 Under 40 gala is almost here. Voting, tickets, venue — here is your complete guide to the biggest celebration of Kenyan talent in 2026.',
         'published_at' => '2026-04-01',
         'featured_image' => null,
         'category'     => ['name' => 'News & Updates'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
-<p>The <strong>Miss Malaika Kenya 2026</strong> is the country\'s newest platform dedicated to celebrating exceptional talent across entertainment, media, events, and humanitarian service. After months of nominations and careful selection by the organizing committee, 89 nominees across 21 categories are now in the running — and the public gets to decide who wins.</p>
+<p>The <strong>IKWA Top 50 Under 40 2026</strong> is the country\'s newest platform dedicated to celebrating exceptional talent across business leadership, entrepreneurship, technology and creative industries. After months of nominations and careful selection by the organizing committee, nominees across 28 categories are now in the running — and the public gets to decide who wins.</p>
 
-<h2>What Is the Miss Malaika Kenya?</h2>
-<p>Miss Malaika Kenya was founded with one mission: to shine a light on the remarkable individuals and groups that make Kenya\'s creative and charitable ecosystem thrive. From gospel artists lifting spirits every Sunday morning to event planners turning ordinary halls into unforgettable experiences, the Miss Malaika Kenya recognises them all.</p>
+<h2>What Is the IKWA Top 50 Under 40?</h2>
+<p>IKWA Top 50 Under 40 was founded with one mission: to shine a light on the remarkable individuals and groups that make Kenya\'s creative and charitable ecosystem thrive. From gospel artists lifting spirits every Sunday morning to event planners turning ordinary halls into unforgettable experiences, the IKWA Top 50 Under 40 recognises them all.</p>
 <p>The awards are organized into four broad clusters — <strong>Humanitarian, Entertainment, Events,</strong> and <strong>Media</strong> — each containing multiple specific categories.</p>
 
 <h2>When and Where Is the Gala?</h2>
-<p>The gala night takes place on <strong>Saturday, June 27, 2026</strong> at <strong>Kenya National Theatre, Harry Thuku Road, Nairobi</strong>. Doors open at 6:00 PM and the ceremony runs through to 11:00 PM. Expect live performances, celebrity appearances, and of course — the big award reveals.</p>
+<p>The gala night takes place on <strong>Saturday, October 2026, 2026</strong> at <strong>Kenya National Theatre, Harry Thuku Road, Nairobi</strong>. Doors open at 6:00 PM and the ceremony runs through to 11:00 PM. Expect live performances, celebrity appearances, and of course — the big award reveals.</p>
 
 <h2>How Does Voting Work?</h2>
 <p>Public voting opened on <strong>24th April 2026</strong> and closes on <strong>24th May 2026</strong>. Every Kenyan can vote for their favourite nominees. Votes are purchased in bundles starting from as little as <strong>KES 10 for one vote</strong>, up to <strong>KES 1,000 for 100 votes</strong>. Head to the <a href="/nominees">Nominees page</a> and cast your votes today.</p>
@@ -37,25 +37,25 @@ $STATIC_ARTICLES = [
 <p>All ticket types include access to the gala, live entertainment, and the awards ceremony. VIP and VVIP guests enjoy priority seating. <a href="/tickets">Grab your ticket here.</a></p>
 
 <h2>21 Categories, One Night</h2>
-<p>From <em>Female Gospel Artist of the Year</em> to <em>Best Cake Baker of the Year</em>, the Miss Malaika Kenya covers the full breadth of Kenyan creativity. See the full list of categories and nominees on our <a href="/nominees">Nominees page</a>.</p>
+<p>From <em>CEO of the Year to Rising Entrepreneur of the Year</em>, the IKWA Top 50 Under 40 covers the full breadth of Kenyan creativity. See the full list of categories and nominees on our <a href="/nominees">Nominees page</a>.</p>
 
-<p>Whether you are an artist, a fan, or simply someone who loves celebrating Kenya — the Miss Malaika Kenya 2026 is for you. We\'ll see you at Kenya National Theatre on June 27.</p>
+<p>Whether you are an artist, a fan, or simply someone who loves celebrating Kenya — the IKWA Top 50 Under 40 2026 is for you. We\'ll see you at Kenya National Theatre on October 2026.</p>
 ',
     ],
 
     [
         'slug'         => 'how-to-vote-miss-malaika-kenya-2026-step-by-step',
-        'title'        => 'How to Vote in the Miss Malaika Kenya 2026 — Step by Step',
-        'excerpt'      => 'Voting is open until 24th May 2026. Here is a simple guide on how to cast your votes and support your favourite nominees across all 21 categories.',
+        'title'        => 'How to Vote in the IKWA Top 50 Under 40 2026 — Step by Step',
+        'excerpt'      => 'Voting is open until 24th May 2026. Here is a simple guide on how to cast your votes and support your favourite nominees across all 28 categories.',
         'published_at' => '2026-04-05',
         'featured_image' => null,
         'category'     => ['name' => 'Voting Guide'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
-<p>The public vote is the heart of the Miss Malaika Kenya. It is your chance to decide who takes home the trophy. Voting is simple, fast, and open to everyone in Kenya. Here is how to do it.</p>
+<p>The public vote is the heart of the IKWA Top 50 Under 40. It is your chance to decide who takes home the trophy. Voting is simple, fast, and open to everyone in Kenya. Here is how to do it.</p>
 
 <h2>Step 1 — Visit the Nominees Page</h2>
-<p>Go to <a href="/nominees">missmalaika.tuqiohub.africa/nominees</a>. You will see all 21 award categories listed, each with their nominees. Browse through and find the person or group you want to support.</p>
+<p>Go to <a href="/nominees">ikwatop50.tuqiohub.africa/nominees</a>. You will see all 28 award categories listed, each with their nominees. Browse through and find the person or group you want to support.</p>
 
 <h2>Step 2 — Click "Vote" on Your Favourite Nominee</h2>
 <p>Each nominee card has a <strong>Vote</strong> button. Click it to open the voting panel for that nominee.</p>
@@ -85,14 +85,14 @@ $STATIC_ARTICLES = [
 
     [
         'slug'         => 'meet-the-21-award-categories-miss-malaika-kenya-2026',
-        'title'        => 'Meet the 21 Award Categories at Miss Malaika Kenya 2026',
-        'excerpt'      => 'From gospel artists to cake bakers, humanitarians to TikTokers — the Miss Malaika Kenya 2026 has 21 categories covering every corner of Kenya\'s creative and social landscape.',
+        'title'        => 'Meet the 21 Award Categories at IKWA Top 50 Under 40 2026',
+        'excerpt'      => 'From entrepreneurs, executives and creatives — 28 categories covering every corner of Kenya\'s creative and social landscape.',
         'published_at' => '2026-04-10',
         'featured_image' => null,
         'category'     => ['name' => 'Awards & Categories'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
-<p>One of the most exciting things about the Miss Malaika Kenya is the sheer variety of talent it celebrates. Forget the usual music-only or film-only awards — the Miss Malaika Kenya goes much wider. Here is a full breakdown of all 21 categories across the four clusters.</p>
+<p>One of the most exciting things about the IKWA Top 50 Under 40 is the sheer variety of talent it celebrates. Forget the usual music-only or film-only awards — the IKWA Top 50 Under 40 goes much wider. Here is a full breakdown of all 28 categories across the four clusters.</p>
 
 <h2>Cluster 1 — Humanitarian</h2>
 <p>This cluster honours those who give back to their communities with no expectation of reward. Kenya is full of unsung heroes doing extraordinary work in difficult circumstances.</p>
@@ -135,36 +135,36 @@ $STATIC_ARTICLES = [
   <li><strong>Best Cake Baker of the Year</strong> — because great bakers are artists too.</li>
 </ul>
 
-<p>That is 21 categories, 89 nominees, and one gala night. Head to the <a href="/nominees">Nominees page</a> to see who is in the running in each category — and cast your vote before 24th May.</p>
+<p>That is 28 categories, nominees, and one gala night. Head to the <a href="/nominees">Nominees page</a> to see who is in the running in each category — and cast your vote before 24th May.</p>
 ',
     ],
 
     [
         'slug'         => 'story-behind-miss-malaika-kenya-kenya',
-        'title'        => 'The Story Behind Miss Malaika Kenya',
-        'excerpt'      => 'Why was the Miss Malaika Kenya created? What gap does it fill in Kenya\'s awards landscape? Here is the vision and the purpose behind the inaugural 2026 edition.',
+        'title'        => 'The Story Behind IKWA Top 50 Under 40',
+        'excerpt'      => 'Why was the IKWA Top 50 Under 40 created? What gap does it fill in Kenya\'s awards landscape? Here is the vision and the purpose behind the inaugural 2026 edition.',
         'published_at' => '2026-04-14',
         'featured_image' => null,
         'category'     => ['name' => 'About the Awards'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
 <p>Kenya has no shortage of talented people. Walk into any estate in Nairobi, any town in the counties — and you will find gifted artists, hardworking community champions, creative entrepreneurs, and digital storytellers doing remarkable things with minimal resources and even less recognition.</p>
 
-<p>That gap — between the talent that exists and the recognition it deserves — is exactly why the Miss Malaika Kenya was born.</p>
+<p>That gap — between the talent that exists and the recognition it deserves — is exactly why the IKWA Top 50 Under 40 was born.</p>
 
 <h2>A Platform Built for the Ground Level</h2>
-<p>Most major awards in Kenya focus on mainstream artists with label backing, big budgets, and media connections. The Miss Malaika Kenya was intentionally designed to be different. It celebrates the gospel singer performing at small crusades across Machakos. The event MC lighting up weddings in Kitui. The charity group quietly feeding orphans in a Nairobi slum. The TikToker building a following one honest video at a time.</p>
+<p>Most major awards in Kenya focus on mainstream artists with label backing, big budgets, and media connections. The IKWA Top 50 Under 40 was intentionally designed to be different. It celebrates the gospel singer performing at small crusades across Machakos. The event MC lighting up weddings in Kitui. The charity group quietly feeding orphans in a Nairobi slum. The TikToker building a following one honest video at a time.</p>
 
-<p>These are the people the Miss Malaika Kenya was built for.</p>
+<p>These are the people the IKWA Top 50 Under 40 was built for.</p>
 
 <h2>Why "Baraka"?</h2>
 <p>"Baraka" is a Swahili word meaning <em>blessing</em>. The name reflects the belief that talent is a blessing — and that those who use their gifts to uplift others deserve to be celebrated and blessed in return. Every award presented at the gala is a recognition that this person\'s work has mattered, has touched lives, and deserves to be acknowledged.</p>
 
 <h2>The Inaugural 2026 Edition</h2>
-<p>The 2026 edition is the very first Miss Malaika Kenya gala. It launches with 1 main category, 20 contestants drawn from across the country, and a public voting period that gives fans a direct say in the results. The gala night on <strong>June 27, 2026 at Kenya National Theatre</strong> will be a historic first — and the beginning of what the organizing team intends to be an annual tradition.</p>
+<p>The 2026 edition is the very first IKWA Top 50 Under 40 gala. It launches with 1 main category, 20 contestants drawn from across the country, and a public voting period that gives fans a direct say in the results. The gala night on <strong>October 2026, 2026 at Kenya National Theatre</strong> will be a historic first — and the beginning of what the organizing team intends to be an annual tradition.</p>
 
 <h2>What Comes Next?</h2>
-<p>The goal is simple: grow. More categories, more nominees, more counties represented, more partnerships. The 2026 edition is the foundation. The 2027 edition will be bigger. And with the support of the Kenyan public — through votes, tickets, and word of mouth — the Miss Malaika Kenya will become the most anticipated awards night in the country\'s creative calendar.</p>
+<p>The goal is simple: grow. More categories, more nominees, more counties represented, more partnerships. The 2026 edition is the foundation. The 2027 edition will be bigger. And with the support of the Kenyan public — through votes, tickets, and word of mouth — the IKWA Top 50 Under 40 will become the most anticipated awards night in the country\'s creative calendar.</p>
 
 <p>We are glad you are here for the beginning.</p>
 ',
@@ -177,7 +177,7 @@ $STATIC_ARTICLES = [
         'published_at' => '2026-04-18',
         'featured_image' => null,
         'category'     => ['name' => 'Voting Guide'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
 <p>You might think: <em>"It\'s just an award. Does my one vote actually matter?"</em></p>
 <p>Here is the honest answer: yes. More than you might expect.</p>
@@ -205,13 +205,13 @@ $STATIC_ARTICLES = [
     [
         'slug'         => 'miss-malaika-kenya-gala-night-southfield-mall-2026',
         'title'        => 'Gala Night at Kenya National Theatre — What to Expect on 30th May',
-        'excerpt'      => 'The Miss Malaika Kenya 2026 gala is happening at Kenya National Theatre, Harry Thuku Road on 30th May. Here is everything you need to know before you arrive.',
+        'excerpt'      => 'The IKWA Top 50 Under 40 2026 gala is happening at Kenya National Theatre, Harry Thuku Road on 30th May. Here is everything you need to know before you arrive.',
         'published_at' => '2026-04-22',
         'featured_image' => null,
         'category'     => ['name' => 'Event Info'],
-        'author'       => ['name' => 'Miss Malaika Kenya Team'],
+        'author'       => ['name' => 'IKWA Top 50 Under 40 Team'],
         'content'      => '
-<p>The night we have all been building towards is almost here. On <strong>Saturday, June 27, 2026</strong>, the inaugural Miss Malaika Kenya gala will take place at <strong>Kenya National Theatre, Harry Thuku Road, Nairobi</strong>. Here is what you need to know before you show up.</p>
+<p>The night we have all been building towards is almost here. On <strong>Saturday, October 2026, 2026</strong>, the inaugural IKWA Top 50 Under 40 gala will take place at <strong>Kenya National Theatre, Harry Thuku Road, Nairobi</strong>. Here is what you need to know before you show up.</p>
 
 <h2>Venue & Getting There</h2>
 <p>Kenya National Theatre sits along Harry Thuku Road, one of Nairobi\'s main arteries. It is accessible by:</p>
@@ -225,7 +225,7 @@ $STATIC_ARTICLES = [
 <ul>
   <li><strong>6:00 PM</strong> — Doors open. Welcome drinks and mingling.</li>
   <li><strong>7:00 PM</strong> — Ceremony begins. Opening performances.</li>
-  <li><strong>7:30 PM onwards</strong> — Awards presentation across all 21 categories.</li>
+  <li><strong>7:30 PM onwards</strong> — Awards presentation across all 28 categories.</li>
   <li><strong>10:00 PM</strong> — After-party and closing performances.</li>
   <li><strong>11:00 PM</strong> — Event closes.</li>
 </ul>
@@ -239,7 +239,7 @@ $STATIC_ARTICLES = [
   <li><strong>VIP — KES 1,000</strong>: Priority seating closer to the stage.</li>
   <li><strong>VVIP — KES 2,000</strong>: Front-row premium seating, exclusive lounge access.</li>
 </ul>
-<p>Tickets are available online at <a href="/tickets">missmalaika.tuqiohub.africa/tickets</a>. Buy early — seats are limited.</p>
+<p>Tickets are available online at <a href="/tickets">ikwatop50.tuqiohub.africa/tickets</a>. Buy early — seats are limited.</p>
 
 <h2>On the Night: Voting Closed, Winners Sealed</h2>
 <p>By the time you walk through the doors on 30th May, public voting will have closed (voting ends 24th May). The results will have been tallied and sealed. You will be in the room for the live reveals — which means every announcement is a genuine surprise. No leaks. No spoilers. Just the moment when a nominee\'s name is called and their life changes.</p>

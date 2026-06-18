@@ -3,7 +3,7 @@
         <div class="inner-container">
             <div class="top-left">
                 <ul class="contact-list-two">
-                    <li><strong>Miss Malaika Kenya 2026 — Grand Finale: June 27, 2026</strong></li>
+                    <li><strong>IKWA Top 50 Under 40 Women in Business 2026 — Voting Opens August 2026</strong></li>
                     <li><a href="mailto:<?= ADMIN_EMAIL ?>" style="color:inherit;"><?= ADMIN_EMAIL ?></a></li>
                     <li><a href="tel:<?= SITE_PHONE ?>" style="color:inherit;"><?= SITE_PHONE ?></a></li>
                 </ul>

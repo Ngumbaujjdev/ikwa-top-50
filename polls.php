@@ -11,34 +11,34 @@ $polls = $resp['data'] ?? [];
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Community Polls | Miss Malaika Kenya</title>
-<meta name="description" content="Participate in live community polls on Miss Malaika Kenya. Share your opinion and see real-time results on topics that matter in Kenya.">
-<meta name="keywords" content="Kenya polls online, live polls Miss Malaika Kenya, audience polls Nairobi, interactive polls Kenya, real-time voting Kenya, event polls East Africa, Miss Malaika Kenya live poll, community polls Kenya, awards poll 2026, Nairobi voting poll, audience choice Kenya, online poll awards">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Community Polls | IKWA Top 50 Under 40</title>
+<meta name="description" content="Participate in live community polls on IKWA Top 50 Under 40. Share your opinion and see real-time results on topics that matter in Kenya.">
+<meta name="keywords" content="Kenya polls online, live polls IKWA Top 50 Under 40, audience polls Nairobi, interactive polls Kenya, real-time voting Kenya, event polls East Africa, IKWA Top 50 Under 40 live poll, community polls Kenya, awards poll 2026, Nairobi voting poll, audience choice Kenya, online poll awards">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/polls">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="Community Polls | Miss Malaika Kenya">
-<meta itemprop="description" content="Participate in live community polls on Miss Malaika Kenya and see real-time results.">
+<meta itemprop="name" content="Community Polls | IKWA Top 50 Under 40">
+<meta itemprop="description" content="Participate in live community polls on IKWA Top 50 Under 40 and see real-time results.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Community Polls | Miss Malaika Kenya">
+<meta property="og:title" content="Community Polls | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/polls">
-<meta property="og:description" content="Participate in live community polls on Miss Malaika Kenya and see real-time results.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Participate in live community polls on IKWA Top 50 Under 40 and see real-time results.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Community Polls | Miss Malaika Kenya">
-<meta name="twitter:description" content="Participate in live community polls on Miss Malaika Kenya and see real-time results.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Community Polls | IKWA Top 50 Under 40">
+<meta name="twitter:description" content="Participate in live community polls on IKWA Top 50 Under 40 and see real-time results.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -47,7 +47,7 @@ $polls = $resp['data'] ?? [];
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Kenya's premier entertainment and cultural awards platform — organised by the Miss Malaika Kenya team.","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"Kenya's premier women in business awards platform — organised by the IKWA Top 50 Under 40 team.","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -57,7 +57,7 @@ $polls = $resp['data'] ?? [];
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Community Polls | Miss Malaika Kenya","url":"<?= SITE_URL ?>/polls","description":"Participate in live community polls on Miss Malaika Kenya."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Community Polls | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/polls","description":"Participate in live community polls on IKWA Top 50 Under 40."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -66,7 +66,7 @@ $polls = $resp['data'] ?? [];
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>

@@ -1,6 +1,6 @@
 <?php
 // Temporary diagnostic — delete after fixing
-$url = 'https://tuqio.hekimaconsult.co.ke/api/public/events?client=miss-malaika-kenya';
+$url = 'https://tuqio.hekimaconsult.co.ke/api/public/events?client=ikwa-top-50-under-40';
 
 echo "Testing: $url\n\n";
 

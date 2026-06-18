@@ -21,7 +21,7 @@ $storageBase = API_BASE . '/storage/';
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Booking Confirmed | Miss Malaika Kenya</title>
+<title>Booking Confirmed | IKWA Top 50 Under 40</title>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/responsive.css" rel="stylesheet">
@@ -460,12 +460,12 @@ window.Confirm = {
 
         const dtStart = icsDate(startDate, startTime);
         const dtEnd   = icsDate(endDate, endTime);
-        const uid     = 'baraka-' + orderNum + '@missmalaika.tuqiohub.africa';
+        const uid     = 'baraka-' + orderNum + '@ikwatop50.tuqiohub.africa';
 
         const ics = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Miss Malaika Kenya//EN',
+            'PRODID:-//IKWA Top 50 Under 40//EN',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
@@ -475,7 +475,7 @@ window.Confirm = {
             'DTEND:' + dtEnd,
             'SUMMARY:' + eventName,
             'LOCATION:' + venue,
-            'DESCRIPTION:Ticket booking #' + orderNum + '. Powered by Miss Malaika Kenya.',
+            'DESCRIPTION:Ticket booking #' + orderNum + '. Powered by IKWA Top 50 Under 40.',
             'STATUS:CONFIRMED',
             'END:VEVENT',
             'END:VCALENDAR'

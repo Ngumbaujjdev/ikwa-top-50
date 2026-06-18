@@ -73,28 +73,28 @@ $nomIdx = 0;
 <?php $vbSeoUrl = SITE_URL . '/vote-bundle?event=' . urlencode($slug); ?>
 
 <!-- SEO -->
-<title>Vote — <?= htmlspecialchars($event['name']) ?> | Miss Malaika Kenya</title>
-<meta name="description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on Miss Malaika Kenya. Support your favourite nominees with bulk votes.">
-<meta name="keywords" content="vote bundle Miss Malaika Kenya, bulk votes Kenya, support nominee Kenya, Miss Malaika Kenya voting packages, cast votes Kenya, Miss Malaika Kenya 2026, vote online Kenya, East Africa awards voting">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Vote — <?= htmlspecialchars($event['name']) ?> | IKWA Top 50 Under 40</title>
+<meta name="description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on IKWA Top 50 Under 40. Support your favourite nominees with bulk votes.">
+<meta name="keywords" content="vote bundle IKWA Top 50 Under 40, bulk votes Kenya, support nominee Kenya, IKWA Top 50 Under 40 voting packages, cast votes Kenya, IKWA Top 50 Under 40 2026, vote online Kenya, East Africa awards voting">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= $vbSeoUrl ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Vote — <?= htmlspecialchars($event['name']) ?> | Miss Malaika Kenya">
+<meta property="og:title" content="Vote — <?= htmlspecialchars($event['name']) ?> | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?= $vbSeoUrl ?>">
 <meta property="og:image" content="<?= htmlspecialchars($thumbnail) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on Miss Malaika Kenya. Support your favourite nominees.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on IKWA Top 50 Under 40. Support your favourite nominees.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Vote — <?= htmlspecialchars($event['name']) ?> | Miss Malaika Kenya">
-<meta name="twitter:description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on Miss Malaika Kenya.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Vote — <?= htmlspecialchars($event['name']) ?> | IKWA Top 50 Under 40">
+<meta name="twitter:description" content="Buy vote bundles for <?= htmlspecialchars($event['name']) ?> on IKWA Top 50 Under 40.">
 <meta name="twitter:image" content="<?= htmlspecialchars($thumbnail) ?>">
 
 <!-- Google Analytics -->
@@ -103,12 +103,12 @@ $nomIdx = 0;
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Miss Malaika Kenya recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"IKWA Top 50 Under 40 recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Vote Bundles — <?= addslashes($event['name']) ?> | Miss Malaika Kenya","url":"<?= $vbSeoUrl ?>","description":"Buy vote bundles for <?= addslashes($event['name']) ?> on Miss Malaika Kenya."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Vote Bundles — <?= addslashes($event['name']) ?> | IKWA Top 50 Under 40","url":"<?= $vbSeoUrl ?>","description":"Buy vote bundles for <?= addslashes($event['name']) ?> on IKWA Top 50 Under 40."}
 </script>
 
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">

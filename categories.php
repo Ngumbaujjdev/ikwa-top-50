@@ -3,7 +3,7 @@ include 'config/config.php';
 include 'libs/App.php';
 
 // ── Fetch all Baraka events for switcher ───────────────────
-$_barakaCatEvsList = tuqio_api('/api/public/events?client=miss-malaika-kenya');
+$_barakaCatEvsList = tuqio_api('/api/public/events?client=ikwa-top-50-under-40');
 $_allDfaCatEvs  = $_barakaCatEvsList['data'] ?? [];
 usort($_allDfaCatEvs, fn($a,$b) => strcmp($a['start_date'] ?? '9999-12-31', $b['start_date'] ?? '9999-12-31'));
 // Default: first event with banner_image, else latest
@@ -71,34 +71,34 @@ $catsJson  = json_encode(array_map(fn($c) => [
     'group'  => $_catGroupLookup[$c['id'] ?? ''] ?? '',
 ], $allCategories));
 
-$eventName = $galaEvent['name'] ?? 'Miss Malaika Kenya Gala 2026';
+$eventName = $galaEvent['name'] ?? 'IKWA Top 50 Under 40 Gala 2026';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <!-- SEO -->
-<title>Award Categories | <?= htmlspecialchars($eventName) ?> | Miss Malaika Kenya</title>
+<title>Award Categories | <?= htmlspecialchars($eventName) ?> | IKWA Top 50 Under 40</title>
 <meta name="description" content="Browse all award categories for <?= htmlspecialchars($eventName) ?>. Nominate outstanding brands, individuals, and organisations across <?= $totalCats ?> categories.">
-<meta name="keywords" content="Miss Malaika Kenya categories, online excellence categories, business of the year Kenya, person of the year Kenya, social media award category, website award Kenya, brand of the year Kenya, community impact award, East Africa award categories, Miss Malaika Kenya 2026, award nominations Kenya, Nairobi gala categories">
-<meta name="author" content="Miss Malaika Kenya">
+<meta name="keywords" content="IKWA Top 50 Under 40 categories, online excellence categories, business of the year Kenya, person of the year Kenya, social media award category, website award Kenya, brand of the year Kenya, community impact award, East Africa award categories, IKWA Top 50 Under 40 2026, award nominations Kenya, Nairobi gala categories">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/categories">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Award Categories | <?= htmlspecialchars($eventName) ?> | Miss Malaika Kenya">
+<meta property="og:title" content="Award Categories | <?= htmlspecialchars($eventName) ?> | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?= SITE_URL ?>/categories">
 <meta property="og:description" content="Browse all <?= $totalCats ?> award categories for <?= htmlspecialchars($eventName) ?> — Kenya's premier online excellence awards.">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Award Categories | <?= htmlspecialchars($eventName) ?> | Miss Malaika Kenya">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Award Categories | <?= htmlspecialchars($eventName) ?> | IKWA Top 50 Under 40">
 <meta name="twitter:description" content="Browse all <?= $totalCats ?> award categories for <?= htmlspecialchars($eventName) ?>.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
@@ -108,7 +108,7 @@ $eventName = $galaEvent['name'] ?? 'Miss Malaika Kenya Gala 2026';
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Miss Malaika Kenya recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"IKWA Top 50 Under 40 recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -118,7 +118,7 @@ $eventName = $galaEvent['name'] ?? 'Miss Malaika Kenya Gala 2026';
 
 <!-- JSON-LD: CollectionPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Award Categories | Miss Malaika Kenya","url":"<?= SITE_URL ?>/categories","description":"Browse all award categories for <?= addslashes($eventName) ?> — Kenya's premier online excellence awards."}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Award Categories | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/categories","description":"Browse all award categories for <?= addslashes($eventName) ?> — Kenya's premier online excellence awards."}
 </script>
 
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -297,7 +297,7 @@ $eventName = $galaEvent['name'] ?? 'Miss Malaika Kenya Gala 2026';
                 <?php if ($voteOpens): ?>
                 <div class="info-row"><i class="fas fa-vote-yea"></i><div><strong>Voting opens</strong><br><?= date('d M Y', $voteOpens) ?><?= $voteCloses ? ' &ndash; '.date('d M Y', $voteCloses) : '' ?></div></div>
                 <?php endif; ?>
-                <div class="info-row"><i class="fas fa-star"></i><div><strong>Gala Night</strong><br>June 27, 2026 &mdash; Villa Rosa Kempinski, Nairobi</div></div>
+                <div class="info-row"><i class="fas fa-star"></i><div><strong>Gala Night</strong><br>October 2026 &mdash; Villa Rosa Kempinski, Nairobi</div></div>
             </div>
 
             <!-- Quick links -->

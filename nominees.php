@@ -3,7 +3,7 @@ include 'config/config.php';
 include 'libs/App.php';
 
 // ── Fetch all Baraka events for switcher ───────────────────
-$_barakaEvsList = tuqio_api('/api/public/events?client=miss-malaika-kenya');
+$_barakaEvsList = tuqio_api('/api/public/events?client=ikwa-top-50-under-40');
 $_allDfaEvs  = $_barakaEvsList['data'] ?? [];
 usort($_allDfaEvs, fn($a,$b) => strcmp($a['start_date'] ?? '9999-12-31', $b['start_date'] ?? '9999-12-31'));
 // Default: first event with banner_image, else latest
@@ -24,7 +24,7 @@ $now          = time();
 $votingCloses = !empty($event['voting_closes_at']) ? strtotime($event['voting_closes_at']) : 0;
 $isVotingOpen = !empty($event['voting_is_open']); // use backend-calculated flag
 $voteUrl      = API_BASE . '/events/' . ($event['slug'] ?? $activeSlug);
-$eventName    = $event['name'] ?? 'Miss Malaika Kenya';
+$eventName    = $event['name'] ?? 'IKWA Top 50 Under 40';
 
 $voteBundleUrl = SITE_URL . '/vote-bundle.php?event=' . urlencode($activeSlug ?: '');
 
@@ -52,16 +52,16 @@ $globalIdx = 0;
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Nominees &amp; Finalists | <?= htmlspecialchars($eventName) ?> | Miss Malaika Kenya</title>
-<meta name="description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Browse all categories and vote for your favourites on Miss Malaika Kenya.">
-<meta name="keywords" content="Miss Malaika Kenya nominees 2026, Kenya award nominations, nominated brands Kenya, best in Kenya nominees, award candidates East Africa, online excellence nominees, social media award nominees Kenya, vote nominees Kenya, Miss Malaika Kenya finalists, East Africa awards 2026, Nairobi gala nominees">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Nominees &amp; Finalists | <?= htmlspecialchars($eventName) ?> | IKWA Top 50 Under 40</title>
+<meta name="description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Browse all categories and vote for your favourites on IKWA Top 50 Under 40.">
+<meta name="keywords" content="IKWA Top 50 Under 40 nominees 2026, Kenya award nominations, nominated brands Kenya, best in Kenya nominees, award candidates East Africa, online excellence nominees, social media award nominees Kenya, vote nominees Kenya, IKWA Top 50 Under 40 finalists, East Africa awards 2026, Nairobi gala nominees">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/nominees">
 
 <!-- Schema.org microdata -->
 <meta itemprop="name" content="Nominees &amp; Finalists | <?= htmlspecialchars($eventName) ?>">
-<meta itemprop="description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote for your favourites on Miss Malaika Kenya.">
+<meta itemprop="description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote for your favourites on IKWA Top 50 Under 40.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
@@ -72,14 +72,14 @@ $globalIdx = 0;
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/nominees">
-<meta property="og:description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote on Miss Malaika Kenya.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote on IKWA Top 50 Under 40.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
+<meta name="twitter:site" content="@ikwaawards">
 <meta name="twitter:title" content="Nominees &amp; Finalists | <?= htmlspecialchars($eventName) ?>">
-<meta name="twitter:description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote on Miss Malaika Kenya.">
+<meta name="twitter:description" content="Meet the nominees and finalists for <?= htmlspecialchars($eventName) ?>. Vote on IKWA Top 50 Under 40.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -88,7 +88,7 @@ $globalIdx = 0;
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Kenya's premier entertainment and cultural awards platform — organised by the Miss Malaika Kenya team.","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.facebook.com/missmalaika","https://www.instagram.com/missmalaika/","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"Kenya's premier women in business awards platform — organised by the IKWA Top 50 Under 40 team.","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.facebook.com/independentkenyawomanawards","https://www.instagram.com/independentkenyawomenawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -98,7 +98,7 @@ $globalIdx = 0;
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Nominees & Finalists | Miss Malaika Kenya","url":"<?= SITE_URL ?>/nominees","description":"Meet the nominees and finalists. Vote for your favourites on Miss Malaika Kenya."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Nominees & Finalists | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/nominees","description":"Meet the nominees and finalists. Vote for your favourites on IKWA Top 50 Under 40."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -110,7 +110,7 @@ $globalIdx = 0;
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= SITE_URL ?>/assets/images/favicon/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 </head>

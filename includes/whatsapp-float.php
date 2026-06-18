@@ -1,4 +1,4 @@
-<a href="https://wa.me/254115913280"
+<a href="https://wa.me/254700795879"
    target="_blank" rel="noopener"
    class="whatsapp-float"
    aria-label="Chat with us on WhatsApp">

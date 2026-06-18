@@ -1,7 +1,7 @@
 <?php
 // Emergency cache clear — hit this URL on the server to wipe all API cache files
-// Usage: https://missmalaika.tuqiohub.africa/cache-clear.php?key=malaika2026
-define('CLEAR_KEY', 'malaika2026');
+// Usage: https://ikwatop50.tuqiohub.africa/cache-clear.php?key=ikwatop502026
+define('CLEAR_KEY', 'ikwatop502026');
 
 if (($_GET['key'] ?? '') !== CLEAR_KEY) {
     http_response_code(403);

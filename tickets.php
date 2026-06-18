@@ -3,7 +3,7 @@ include 'config/config.php';
 include 'libs/App.php';
 
 // Use the same featured-event logic as the homepage
-$_evListResp = tuqio_api('/api/public/events?client=miss-malaika-kenya');
+$_evListResp = tuqio_api('/api/public/events?client=ikwa-top-50-under-40');
 $_allEvs     = $_evListResp['data'] ?? [];
 usort($_allEvs, fn($a,$b) => strcmp($a['start_date'] ?? '9999-12-31', $b['start_date'] ?? '9999-12-31'));
 $_featSlug   = null;
@@ -38,28 +38,28 @@ function ticket_status($t) {
 <head>
 <meta charset="utf-8">
 <!-- SEO -->
-<title>Get Tickets | Miss Malaika Kenya Gala 2026</title>
-<meta name="description" content="Buy tickets to the Miss Malaika Kenya Gala 2026 — Kenya's premier entertainment and cultural awards. Individual seats and group tables available.">
-<meta name="keywords" content="Miss Malaika Kenya ticket options, Kenya event tickets, Nairobi award ceremony seats, gala dinner tickets 2026, Miss Malaika Kenya tickets, buy tickets Kenya, East Africa awards gala, VIP tickets Nairobi, entertainment awards tickets, cultural awards tickets Kenya">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Get Tickets | IKWA Top 50 Under 40 Gala 2026</title>
+<meta name="description" content="Buy tickets to the IKWA Top 50 Under 40 Gala 2026 — Kenya's premier entertainment and cultural awards. Individual seats and group tables available.">
+<meta name="keywords" content="IKWA Top 50 Under 40 ticket options, Kenya event tickets, Nairobi award ceremony seats, gala dinner tickets 2026, IKWA Top 50 Under 40 tickets, buy tickets Kenya, East Africa awards gala, VIP tickets Nairobi, entertainment awards tickets, cultural awards tickets Kenya">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/tickets">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Get Tickets | Miss Malaika Kenya Gala 2026">
+<meta property="og:title" content="Get Tickets | IKWA Top 50 Under 40 Gala 2026">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?= SITE_URL ?>/tickets">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="Buy tickets to the Miss Malaika Kenya Gala 2026 — Kenya's premier entertainment and cultural awards. Individual seats and group tables available.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Buy tickets to the IKWA Top 50 Under 40 Gala 2026 — Kenya's premier entertainment and cultural awards. Individual seats and group tables available.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Get Tickets | Miss Malaika Kenya Gala 2026">
-<meta name="twitter:description" content="Buy tickets to the Miss Malaika Kenya Gala 2026 — individual seats and group tables available.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Get Tickets | IKWA Top 50 Under 40 Gala 2026">
+<meta name="twitter:description" content="Buy tickets to the IKWA Top 50 Under 40 Gala 2026 — individual seats and group tables available.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -68,7 +68,7 @@ function ticket_status($t) {
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Miss Malaika Kenya recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"IKWA Top 50 Under 40 recognises and rewards companies, businesses, individuals, and brands that demonstrate exceptional online presence and impact across East Africa.","foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -78,7 +78,7 @@ function ticket_status($t) {
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Get Tickets | Miss Malaika Kenya","url":"<?= SITE_URL ?>/tickets","description":"Buy tickets to the Miss Malaika Kenya Gala 2026 — individual seats and group tables available."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Get Tickets | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/tickets","description":"Buy tickets to the IKWA Top 50 Under 40 Gala 2026 — individual seats and group tables available."}
 </script>
 
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
@@ -88,7 +88,7 @@ function ticket_status($t) {
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 </head>
@@ -131,7 +131,7 @@ function ticket_status($t) {
         ?>
         <!-- Event Intro Banner -->
         <div class="tix-intro">
-            <h2><?= htmlspecialchars($galaEvent['name'] ?? 'Miss Malaika Kenya Gala') ?> &mdash; Join the Celebration</h2>
+            <h2><?= htmlspecialchars($galaEvent['name'] ?? 'IKWA Top 50 Under 40 Gala') ?> &mdash; Join the Celebration</h2>
             <p><?= htmlspecialchars($galaEvent['description'] ?? "Experience Kenya's premier entertainment and cultural awards night.") ?></p>
             <div class="tix-meta">
                 <span><i class="flaticon-calendar"></i> <?= htmlspecialchars($tixDateStr) ?></span>

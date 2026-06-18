@@ -8,34 +8,34 @@ include 'libs/App.php';
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Frequently Asked Questions | Miss Malaika Kenya</title>
-<meta name="description" content="Find answers to common questions about Miss Malaika Kenya — how to vote, nominate, buy tickets, and participate in events across Kenya.">
-<meta name="keywords" content="Miss Malaika Kenya FAQ, awards platform questions Kenya, how to vote Kenya, how to nominate, Miss Malaika Kenya help, awards ceremony questions Nairobi, Miss Malaika Kenya guide, voting FAQ Kenya, nominations FAQ Kenya, event tickets help, Miss Malaika Kenya terms, awards platform support Kenya">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Frequently Asked Questions | IKWA Top 50 Under 40</title>
+<meta name="description" content="Find answers to common questions about IKWA Top 50 Under 40 — how to vote, nominate, buy tickets, and participate in events across Kenya.">
+<meta name="keywords" content="IKWA Top 50 Under 40 FAQ, awards platform questions Kenya, how to vote Kenya, how to nominate, IKWA Top 50 Under 40 help, awards ceremony questions Nairobi, IKWA Top 50 Under 40 guide, voting FAQ Kenya, nominations FAQ Kenya, event tickets help, IKWA Top 50 Under 40 terms, awards platform support Kenya">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://missmalaika.tuqiohub.africa/faq">
+<link rel="canonical" href="https://ikwatop50.tuqiohub.africa/faq">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="Frequently Asked Questions | Miss Malaika Kenya">
-<meta itemprop="description" content="Find answers to common questions about Miss Malaika Kenya events, voting, nominations, and tickets.">
+<meta itemprop="name" content="Frequently Asked Questions | IKWA Top 50 Under 40">
+<meta itemprop="description" content="Find answers to common questions about IKWA Top 50 Under 40 events, voting, nominations, and tickets.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Frequently Asked Questions | Miss Malaika Kenya">
+<meta property="og:title" content="Frequently Asked Questions | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://missmalaika.tuqiohub.africa/faq">
-<meta property="og:description" content="Find answers to common questions about Miss Malaika Kenya events, voting, nominations, and tickets.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:url" content="https://ikwatop50.tuqiohub.africa/faq">
+<meta property="og:description" content="Find answers to common questions about IKWA Top 50 Under 40 events, voting, nominations, and tickets.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Frequently Asked Questions | Miss Malaika Kenya">
-<meta name="twitter:description" content="Find answers to common questions about Miss Malaika Kenya events, voting, nominations, and tickets.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Frequently Asked Questions | IKWA Top 50 Under 40">
+<meta name="twitter:description" content="Find answers to common questions about IKWA Top 50 Under 40 events, voting, nominations, and tickets.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -44,17 +44,17 @@ include 'libs/App.php';
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"https://missmalaika.tuqiohub.africa","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"https://ikwatop50.tuqiohub.africa","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://missmalaika.tuqiohub.africa/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://missmalaika.tuqiohub.africa/faq"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ikwatop50.tuqiohub.africa/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://ikwatop50.tuqiohub.africa/faq"}]}
 </script>
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Frequently Asked Questions | Miss Malaika Kenya","url":"https://missmalaika.tuqiohub.africa/faq","description":"Find answers to common questions about Miss Malaika Kenya events, voting, nominations, and tickets."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Frequently Asked Questions | IKWA Top 50 Under 40","url":"https://ikwatop50.tuqiohub.africa/faq","description":"Find answers to common questions about IKWA Top 50 Under 40 events, voting, nominations, and tickets."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -63,7 +63,7 @@ include 'libs/App.php';
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>
@@ -121,17 +121,17 @@ include 'libs/App.php';
                 <div class="mb-5">
                     <div class="faq-category-title" id="general">General</div>
                     <div class="accordion" id="faqGeneral">
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#g1">What is Miss Malaika Kenya?</button></h2><div id="g1" class="accordion-collapse collapse show" data-bs-parent="#faqGeneral"><div class="accordion-body">Miss Malaika Kenya is Kenya's premier platform for recognizing entertainment excellence. Organised by Miss Malaika Kenya and Miss Malaika Kenya, we celebrate individuals, brands, and organizations that have built a significant and impactful digital presence.</div></div></div>
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g2">Why do we have Miss Malaika Kenya?</button></h2><div id="g2" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">In an increasingly digital world, being "Miss Malaika Kenya" is essential for any modern brand. Miss Malaika Kenya exists to highlight best practices, inspire innovation, and provide a benchmark for digital success across diverse industries in the region.</div></div></div>
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g3">When is the next Miss Malaika Kenya event?</button></h2><div id="g3" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">The schedule for our upcoming events is currently being finalized. Stay tuned to our website and social media channels for the official announcement of dates, venues, and nomination openings.</div></div></div>
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g4">What are the main award categories?</button></h2><div id="g4" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">Miss Malaika Kenya covers a wide spectrum of digital achievements including IT & Tech Excellence, Digital Marketing, Social Media Influence, E-commerce, Fintech, and more. A full list of categories for the next event will be published once nominations are announced.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#g1">What is IKWA Top 50 Under 40?</button></h2><div id="g1" class="accordion-collapse collapse show" data-bs-parent="#faqGeneral"><div class="accordion-body">IKWA Top 50 Under 40 is Kenya's premier platform for recognizing entertainment excellence. Organised by IKWA Top 50 Under 40 and IKWA Top 50 Under 40, we celebrate individuals, brands, and organizations that have built a significant and impactful digital presence.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g2">Why do we have IKWA Top 50 Under 40?</button></h2><div id="g2" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">In an increasingly digital world, being "IKWA Top 50 Under 40" is essential for any modern brand. IKWA Top 50 Under 40 exists to highlight best practices, inspire innovation, and provide a benchmark for digital success across diverse industries in the region.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g3">When is the next IKWA Top 50 Under 40 event?</button></h2><div id="g3" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">The schedule for our upcoming events is currently being finalized. Stay tuned to our website and social media channels for the official announcement of dates, venues, and nomination openings.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g4">What are the main award categories?</button></h2><div id="g4" class="accordion-collapse collapse" data-bs-parent="#faqGeneral"><div class="accordion-body">IKWA Top 50 Under 40 covers a wide spectrum of digital achievements including IT & Tech Excellence, Digital Marketing, Social Media Influence, E-commerce, Fintech, and more. A full list of categories for the next event will be published once nominations are announced.</div></div></div>
                     </div>
                 </div>
 
                 <div class="mb-5">
                     <div class="faq-category-title" id="voting">Nominations &amp; Participation</div>
                     <div class="accordion" id="faqVoting">
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#v1">How can I participate in Miss Malaika Kenya?</button></h2><div id="v1" class="accordion-collapse collapse show" data-bs-parent="#faqVoting"><div class="accordion-body">You can participate by nominating your brand or someone else when the nomination window opens, voting for your favorites during the voting phase, or attending our high-profile gala events.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#v1">How can I participate in IKWA Top 50 Under 40?</button></h2><div id="v1" class="accordion-collapse collapse show" data-bs-parent="#faqVoting"><div class="accordion-body">You can participate by nominating your brand or someone else when the nomination window opens, voting for your favorites during the voting phase, or attending our high-profile gala events.</div></div></div>
                         <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#v2">How does the nomination process work?</button></h2><div id="v2" class="accordion-collapse collapse" data-bs-parent="#faqVoting"><div class="accordion-body">Once an event is live, you can submit nominations through our platform. All entries are reviewed by our panel to ensure they meet the criteria for the selected category before being shortlisted for public voting.</div></div></div>
                         <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#v3">Is there a cost to nominate or vote?</button></h2><div id="v3" class="accordion-collapse collapse" data-bs-parent="#faqVoting"><div class="accordion-body">Submitting a nomination is typically free. Voting systems vary by event but often involve vote bundles that help support the platform and event organization. Specific details are provided for each event.</div></div></div>
                     </div>
@@ -141,7 +141,7 @@ include 'libs/App.php';
                     <div class="faq-category-title" id="tickets">Tickets &amp; Attendance</div>
                     <div class="accordion" id="faqTickets">
                         <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#o1">How do I buy tickets for events?</button></h2><div id="o1" class="accordion-collapse collapse show" data-bs-parent="#faqTickets"><div class="accordion-body">Tickets can be purchased directly through our integrated ticketing system on the Tickets page of this website. We accept M-Pesa and major cards. E-tickets are delivered instantly via email.</div></div></div>
-                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#o2">What should I expect at a Miss Malaika Kenya event?</button></h2><div id="o2" class="accordion-collapse collapse" data-bs-parent="#faqTickets"><div class="accordion-body">Our gala events are premier networking opportunities featuring industry leaders, celebrating creative pioneers, and providing a platform for brands to showcase their excellence to a top-tier audience.</div></div></div>
+                        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#o2">What should I expect at a IKWA Top 50 Under 40 event?</button></h2><div id="o2" class="accordion-collapse collapse" data-bs-parent="#faqTickets"><div class="accordion-body">Our gala events are premier networking opportunities featuring industry leaders, celebrating creative pioneers, and providing a platform for brands to showcase their excellence to a top-tier audience.</div></div></div>
                     </div>
                 </div>
 
@@ -165,10 +165,10 @@ include 'libs/App.php';
                     <div class="sidebar-widget mb-4">
                         <h5 class="sidebar-title">Quick Actions</h5>
                         <nav>
-                            <a href="<?= SITE_URL ?>/nominees?event=miss-malaika-kenya-2026" class="faq-sidebar-link"><i class="fas fa-users me-2" style="color:var(--dfa-gold);"></i>View Nominees</a>
-                            <a href="<?= SITE_URL ?>/nominees?event=miss-malaika-kenya-2026" class="faq-sidebar-link"><i class="fas fa-vote-yea me-2" style="color:var(--dfa-gold);"></i>Vote Now</a>
-                            <a href="<?= SITE_URL ?>/tickets?event=miss-malaika-kenya-2026"  class="faq-sidebar-link"><i class="fas fa-ticket-alt me-2" style="color:var(--dfa-gold);"></i>Buy Tickets</a>
-                            <a href="<?= SITE_URL ?>/nominate?event=miss-malaika-kenya-2026" class="faq-sidebar-link"><i class="fas fa-user-plus me-2" style="color:var(--dfa-gold);"></i>Submit a Nomination</a>
+                            <a href="<?= SITE_URL ?>/nominees?event=ikwa-top-50-under-40-2026" class="faq-sidebar-link"><i class="fas fa-users me-2" style="color:var(--dfa-gold);"></i>View Nominees</a>
+                            <a href="<?= SITE_URL ?>/nominees?event=ikwa-top-50-under-40-2026" class="faq-sidebar-link"><i class="fas fa-vote-yea me-2" style="color:var(--dfa-gold);"></i>Vote Now</a>
+                            <a href="<?= SITE_URL ?>/tickets?event=ikwa-top-50-under-40-2026"  class="faq-sidebar-link"><i class="fas fa-ticket-alt me-2" style="color:var(--dfa-gold);"></i>Buy Tickets</a>
+                            <a href="<?= SITE_URL ?>/nominate?event=ikwa-top-50-under-40-2026" class="faq-sidebar-link"><i class="fas fa-user-plus me-2" style="color:var(--dfa-gold);"></i>Submit a Nomination</a>
                             <a href="<?= SITE_URL ?>/contact"                       class="faq-sidebar-link"><i class="fas fa-envelope me-2" style="color:var(--dfa-gold);"></i>Contact Us</a>
                         </nav>
                     </div>

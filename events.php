@@ -39,34 +39,34 @@ $sidebarUpcoming = array_slice($upcoming, 0, 5);
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>Upcoming Events | Miss Malaika Kenya</title>
-<meta name="description" content="Browse all upcoming and past events on Miss Malaika Kenya — award ceremonies, conferences, and live experiences across Kenya.">
-<meta name="keywords" content="Miss Malaika Kenya events 2026, Kenya award ceremony schedule, Nairobi gala dinner 2026, upcoming events Kenya, East Africa awards events, award night Kenya, live events Nairobi, entertainment events Kenya, corporate events Nairobi, Miss Malaika Kenya, online excellence events, award ceremony tickets Kenya">
-<meta name="author" content="Miss Malaika Kenya">
+<title>Upcoming Events | IKWA Top 50 Under 40</title>
+<meta name="description" content="Browse all upcoming and past events on IKWA Top 50 Under 40 — award ceremonies, conferences, and live experiences across Kenya.">
+<meta name="keywords" content="IKWA Top 50 Under 40 events 2026, Kenya award ceremony schedule, Nairobi gala dinner 2026, upcoming events Kenya, East Africa awards events, award night Kenya, live events Nairobi, entertainment events Kenya, corporate events Nairobi, IKWA Top 50 Under 40, online excellence events, award ceremony tickets Kenya">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="<?= SITE_URL ?>/events">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="Upcoming Events | Miss Malaika Kenya">
-<meta itemprop="description" content="Browse all upcoming and past events on Miss Malaika Kenya — award ceremonies, conferences, and live experiences across Kenya.">
+<meta itemprop="name" content="Upcoming Events | IKWA Top 50 Under 40">
+<meta itemprop="description" content="Browse all upcoming and past events on IKWA Top 50 Under 40 — award ceremonies, conferences, and live experiences across Kenya.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Upcoming Events | Miss Malaika Kenya">
+<meta property="og:title" content="Upcoming Events | IKWA Top 50 Under 40">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= SITE_URL ?>/events">
-<meta property="og:description" content="Browse all upcoming and past events on Miss Malaika Kenya — award ceremonies, conferences, and live experiences across Kenya.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:description" content="Browse all upcoming and past events on IKWA Top 50 Under 40 — award ceremonies, conferences, and live experiences across Kenya.">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="Upcoming Events | Miss Malaika Kenya">
-<meta name="twitter:description" content="Browse all upcoming and past events on Miss Malaika Kenya — award ceremonies, conferences, and live experiences across Kenya.">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="Upcoming Events | IKWA Top 50 Under 40">
+<meta name="twitter:description" content="Browse all upcoming and past events on IKWA Top 50 Under 40 — award ceremonies, conferences, and live experiences across Kenya.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -75,7 +75,7 @@ $sidebarUpcoming = array_slice($upcoming, 0, 5);
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"<?= SITE_URL ?>","description":"Kenya's premier entertainment and cultural awards platform — organised by the Miss Malaika Kenya team.","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"<?= SITE_URL ?>","description":"Kenya's premier women in business awards platform — organised by the IKWA Top 50 Under 40 team.","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
@@ -85,7 +85,7 @@ $sidebarUpcoming = array_slice($upcoming, 0, 5);
 
 <!-- JSON-LD: WebPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Upcoming Events | Miss Malaika Kenya","url":"<?= SITE_URL ?>/events","description":"Browse all upcoming and past events on Miss Malaika Kenya."}
+{"@context":"https://schema.org","@type":"WebPage","name":"Upcoming Events | IKWA Top 50 Under 40","url":"<?= SITE_URL ?>/events","description":"Browse all upcoming and past events on IKWA Top 50 Under 40."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -95,7 +95,7 @@ $sidebarUpcoming = array_slice($upcoming, 0, 5);
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= SITE_URL ?>/assets/images/favicon/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>
@@ -216,7 +216,7 @@ $sidebarUpcoming = array_slice($upcoming, 0, 5);
     </div>
     <div class="auto-container">
         <div class="title-outer">
-            <h1>Miss Malaika Kenya Events</h1>
+            <h1>IKWA Top 50 Under 40 Events</h1>
             <ul class="page-breadcrumb">
                 <li><a href="<?= SITE_URL ?>">Home</a></li>
                 <li>Events</li>

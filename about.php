@@ -1,7 +1,7 @@
 <?php
 include 'config/config.php';
 include 'libs/App.php';
-$galaAbout     = tuqio_api('/api/public/events/miss-malaika-kenya-2026');
+$galaAbout     = tuqio_api('/api/public/events/ikwa-top-50-under-40-2026');
 $aboutSponsors = $galaAbout['sponsors'] ?? [];
 ?>
 <!DOCTYPE html>
@@ -10,33 +10,33 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
 <meta charset="utf-8">
 
 <!-- SEO -->
-<title>About Miss Malaika Kenya 2026 | African Heritage, Pride and Diversity</title>
-<meta name="description" content="Miss Malaika Kenya 2026 is a premier beauty pageant celebrating African heritage, pride and diversity. 20 contestants. Grand Finale: June 27, 2026 at Kenya National Theatre, Nairobi.">
-<meta name="keywords" content="Miss Malaika Kenya 2026, beauty pageant Kenya, African heritage pageant, Kenya National Theatre gala, Miss Malaika contestants, vote Miss Malaika, HTC Models KE, Nairobi pageant 2026, Miss Malaika voting">
-<meta name="author" content="Miss Malaika Kenya">
+<title>About IKWA Top 50 Under 40 | Independent Kenya Women Awards 2026</title>
+<meta name="description" content="Learn about IKWA Top 50 Under 40 — Kenya's premier awards recognising the most dynamic women entrepreneurs and leaders under 40. Celebrating 28 award categories of female excellence across business, technology, creative arts and more.">
+<meta name="keywords" content="about IKWA Top 50 Under 40, independent Kenya women awards, women in business Kenya, women entrepreneurs under 40 Kenya, female business leaders Nairobi, IKWA awards 2026, Kenya women awards, women excellence awards East Africa">
+<meta name="author" content="IKWA Top 50 Under 40">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://missmalaika.tuqiohub.africa/about">
+<link rel="canonical" href="https://ikwatop50.tuqiohub.africa/about">
 
 <!-- Schema.org microdata -->
-<meta itemprop="name" content="About Miss Malaika Kenya">
+<meta itemprop="name" content="About IKWA Top 50 Under 40">
 <meta itemprop="description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
-<meta property="og:title" content="About Miss Malaika Kenya | East Africa's Entertainment & Cultural Awards">
+<meta property="og:title" content="About IKWA Top 50 Under 40 | East Africa's Entertainment & Cultural Awards">
 <meta property="og:type" content="website">
 <meta property="og:image" content="<?= OG_IMAGE ?>">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://missmalaika.tuqiohub.africa/about">
+<meta property="og:url" content="https://ikwatop50.tuqiohub.africa/about">
 <meta property="og:description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
-<meta property="og:site_name" content="Miss Malaika Kenya">
+<meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@missmalaika">
-<meta name="twitter:title" content="About Miss Malaika Kenya | East Africa's Entertainment & Cultural Awards">
+<meta name="twitter:site" content="@ikwaawards">
+<meta name="twitter:title" content="About IKWA Top 50 Under 40 | East Africa's Entertainment & Cultural Awards">
 <meta name="twitter:description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
@@ -46,17 +46,17 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
 
 <!-- JSON-LD: Organization -->
 <script type="application/ld+json">
-{"@context":"https://schema.org/","@type":"Organization","@id":"https://missmalaika.tuqiohub.africa/#organization","logo":"https://missmalaika.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"Miss Malaika Kenya","url":"https://missmalaika.tuqiohub.africa","description":"Kenya's premier beauty pageant celebrating African heritage, pride and diversity platform — organised by the Miss Malaika Kenya team.","contactPoint":{"@type":"ContactPoint","telephone":"+254115913280","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2024","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Kenya National Theatre, Harry Thuku Road","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/missmalaika/","https://www.facebook.com/missmalaika","https://twitter.com/barakaawards","https://www.tiktok.com/@missmalaikake"]}
+{"@context":"https://schema.org/","@type":"Organization","@id":"https://ikwatop50.tuqiohub.africa/#organization","logo":"https://ikwatop50.tuqiohub.africa/assets/images/favicon/favicon-96x96.png","name":"IKWA Top 50 Under 40","url":"https://ikwatop50.tuqiohub.africa","description":"Kenya's premier women in business awards platform celebrating the top 50 women entrepreneurs and leaders under 40 — organised by the IKWA Top 50 Under 40 team.","contactPoint":{"@type":"ContactPoint","telephone":"+254700795879","email":"<?= ADMIN_EMAIL ?>","contactType":"customer support","availableLanguage":"en-US"},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"Nairobi, Kenya","addressLocality":"Nairobi","addressRegion":"Nairobi","addressCountry":"Kenya"}},"sameAs":["https://www.instagram.com/independentkenyawomenawards","https://www.facebook.com/independentkenyawomanawards","https://twitter.com/ikwaawards","https://www.tiktok.com/@independentkenyawomenawards"]}
 </script>
 
 <!-- JSON-LD: BreadcrumbList -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://missmalaika.tuqiohub.africa/"},{"@type":"ListItem","position":2,"name":"About","item":"https://missmalaika.tuqiohub.africa/about"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ikwatop50.tuqiohub.africa/"},{"@type":"ListItem","position":2,"name":"About","item":"https://ikwatop50.tuqiohub.africa/about"}]}
 </script>
 
 <!-- JSON-LD: AboutPage -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AboutPage","name":"About Miss Malaika Kenya","url":"https://missmalaika.tuqiohub.africa/about","description":"Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape."}
+{"@context":"https://schema.org","@type":"AboutPage","name":"About IKWA Top 50 Under 40","url":"https://ikwatop50.tuqiohub.africa/about","description":"Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape."}
 </script>
 <link href="<?= SITE_URL ?>/assets/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= SITE_URL ?>/assets/css/style.css" rel="stylesheet">
@@ -65,7 +65,7 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
 <link rel="icon" type="image/png" href="<?= SITE_URL ?>/assets/images/favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/assets/images/favicon/favicon.svg">
 <link rel="shortcut icon" href="<?= SITE_URL ?>/assets/images/favicon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="Miss Malaika Kenya">
+<meta name="apple-mobile-web-app-title" content="IKWA Top 50 Under 40">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <style>
@@ -212,7 +212,7 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
     <div class="anim-icons full-width"><span class="icon icon-bull-eye"></span><span class="icon icon-dotted-circle"></span></div>
     <div class="auto-container">
         <div class="title-outer">
-            <h1>About Miss Malaika Kenya</h1>
+            <h1>About IKWA Top 50 Under 40</h1>
             <ul class="page-breadcrumb">
                 <li><a href="<?= SITE_URL ?>">Home</a></li>
                 <li>About</li>
@@ -228,11 +228,11 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
         <div>
             <div class="split-label">Who We Are</div>
             <h2 class="split-heading">Celebrating African Heritage, Pride &amp; Diversity</h2>
-            <p class="split-text">Miss Malaika Kenya is a premier beauty pageant organised by HTC Models KE that spotlights the beauty, culture, and strength of Kenyan women. Rooted in the theme of <em>African Heritage, Pride and Diversity</em>, the pageant uplifts women who embody grace, intelligence, and pride in their African identity.</p>
-            <p class="split-text">The 2026 edition features 20 talented contestants from across Kenya — competing through public online voting before the Grand Finale on <strong>June 27, 2026</strong> at Kenya National Theatre (Ukumbi Mdogo), Nairobi. Fans vote for their favourite contestant via our secure platform from June 1–25, 2026.</p>
-            <p class="split-text">This is more than a pageant — it is a celebration of who we are as Africans: bold, beautiful, and unapologetically proud.</p>
+            <p class="split-text">IKWA Top 50 Under 40 is an initiative of the Independent Kenya Women Awards (IKWA), dedicated to recognising Kenya's most inspiring women entrepreneurs, executives and leaders aged 40 and under. We celebrate women who are building businesses, driving innovation and shaping Kenya's economic future.</p>
+            <p class="split-text">The 2026 edition spans <strong>28 award categories</strong> across business leadership, entrepreneurship, sector-specific excellence, creative and digital industries. Voting opens in August 2026 with the Gala Night in October 2026 — a landmark celebration of female excellence in Kenya.</p>
+            <p class="split-text">This is more than an awards event — it is a movement that amplifies women's voices, opens doors, and inspires the next generation of female leaders across Kenya and East Africa.</p>
             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-one" style="margin-top:8px;">
-                <span class="btn-title">Meet the Contestants →</span>
+                <span class="btn-title">Meet the Nominees →</span>
             </a>
         </div>
     </div>
@@ -280,14 +280,14 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
                 <div class="step-wrap">
                     <div class="step-num">2</div>
                     <h5>Phase 2 — Semi-Finalists</h5>
-                    <p>Top-performing contestants advance to Phase 2, completing a detailed profile form — sharing their story, measurements, social handles, and why they should be Miss Malaika Kenya 2026.</p>
+                    <p>Top-performing contestants advance to Phase 2, completing a detailed profile form — sharing their story, measurements, social handles, and why they should be IKWA Top 50 Under 40 2026.</p>
                 </div>
             </div>
             <div class="col-md-4 wow fadeInUp" data-wow-delay="0.3s">
                 <div class="step-wrap">
                     <div class="step-num">3</div>
                     <h5>Grand Finale</h5>
-                    <p>The Grand Finale takes place <strong>June 27, 2026 at 7:00 PM</strong> at Kenya National Theatre (Ukumbi Mdogo), Harry Thuku Road, Nairobi — a glamorous night where Miss Malaika Kenya 2026 is crowned.</p>
+                    <p>The Grand Finale takes place <strong>October 2026 at 7:00 PM</strong> at Nairobi, Kenya, Nairobi — a glamorous night where IKWA Top 50 Under 40 2026 is crowned.</p>
                 </div>
             </div>
         </div>
@@ -342,12 +342,12 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
 
             <div class="col-lg-6 mb-5 mb-lg-0 wow fadeInLeft">
                 <span class="pre-tag">Our Values</span>
-                <h2 class="section-heading mb-4">What Miss Malaika Kenya Stands For</h2>
+                <h2 class="section-heading mb-4">What IKWA Top 50 Under 40 Stands For</h2>
                 <?php
                 $values = [
                     ['fa-globe-africa', 'African Heritage',  'We celebrate the richness of African culture — traditions, beauty standards, fashion, and the diversity of Kenya\'s communities that make our women extraordinary.'],
-                    ['fa-crown',        'Pride',             'Every contestant carries pride in her identity, her roots, and her community. Miss Malaika Kenya is a platform for women who are unapologetically themselves.'],
-                    ['fa-users',        'Diversity',         'From Nairobi to the Coast, from the Rift Valley to Nyanza — Miss Malaika Kenya 2026 brings together 20 women who represent the full spectrum of Kenya\'s beauty.'],
+                    ['fa-crown',        'Pride',             'Every contestant carries pride in her identity, her roots, and her community. IKWA Top 50 Under 40 is a platform for women who are unapologetically themselves.'],
+                    ['fa-users',        'Diversity',         'From Nairobi to the Coast, from the Rift Valley to Nyanza — IKWA Top 50 Under 40 2026 brings together 20 women who represent the full spectrum of Kenya\'s beauty.'],
                     ['fa-heart',        'Empowerment',       'Beyond the crown, we invest in the journeys of all contestants — building confidence, visibility, and opportunities for Kenyan women to shine on bigger stages.'],
                 ];
                 foreach ($values as [$icon,$title,$desc]): ?>
@@ -365,7 +365,7 @@ $aboutSponsors = $galaAbout['sponsors'] ?? [];
                 <div class="cta-box">
                     <i class="fas fa-crown mb-4" style="font-size:3rem;opacity:.8;display:block;"></i>
                     <h3>Vote for Your Favourite Contestant</h3>
-                    <p>Voting is open <strong>June 1–25, 2026</strong>. Vote bundles start from just KES 10. Every vote counts — help crown the next Miss Malaika Kenya!</p>
+                    <p>Voting is open <strong>June 1–25, 2026</strong>. Vote bundles start from just KES 10. Every vote counts — help crown the next IKWA Top 50 Under 40!</p>
                     <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-two cta-box-btn" style="margin-bottom:10px;">
                         <span class="btn-title">Vote Now →</span>
                     </a>
