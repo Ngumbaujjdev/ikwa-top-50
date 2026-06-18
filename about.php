@@ -24,7 +24,7 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 
 <!-- Schema.org microdata -->
 <meta itemprop="name" content="About IKWA Top 50 Under 40">
-<meta itemprop="description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
+<meta itemprop="description" content="IKWA Top 50 Under 40 Women in Business — a premier recognition and summit platform honouring outstanding young women in business, entrepreneurship and corporate leadership across Kenya and Africa.">
 <meta itemprop="image" content="<?= OG_IMAGE ?>">
 
 <!-- Open Graph -->
@@ -35,14 +35,14 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ikwatop50.tuqiohub.africa/about">
-<meta property="og:description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
+<meta property="og:description" content="IKWA Top 50 Under 40 Women in Business recognises Kenya's most outstanding women entrepreneurs and leaders under 40. High-level summit + gala awards night — October 10, 2026, Swiss Lenana Mount Hotel.">
 <meta property="og:site_name" content="IKWA Top 50 Under 40">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ikwaawards">
 <meta name="twitter:title" content="About IKWA Top 50 Under 40 | East Africa's Entertainment & Cultural Awards">
-<meta name="twitter:description" content="Kenya's premier beauty pageant celebrating African heritage, pride and diversity — celebrating outstanding brands, individuals, and organisations in the region's entertainment landscape.">
+<meta name="twitter:description" content="Learn about IKWA Top 50 Under 40 — recognising Kenya's most inspiring women entrepreneurs under 40. Gala Night October 10, 2026 at Swiss Lenana Mount Hotel. Voting July 3–28, 2026.">
 <meta name="twitter:image" content="<?= OG_IMAGE ?>">
 
 <!-- Google Analytics -->
@@ -232,10 +232,10 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
     <div class="split-content">
         <div>
             <div class="split-label">Who We Are</div>
-            <h2 class="split-heading">Celebrating African Heritage, Pride &amp; Diversity</h2>
-            <p class="split-text">IKWA Top 50 Under 40 is an initiative of the Independent Kenya Women Awards (IKWA), dedicated to recognising Kenya's most inspiring women entrepreneurs, executives and leaders aged 40 and under. We celebrate women who are building businesses, driving innovation and shaping Kenya's economic future.</p>
-            <p class="split-text">The 2026 edition spans <strong>28 award categories</strong> across business leadership, entrepreneurship, sector-specific excellence, creative and digital industries. Voting opens <?= htmlspecialchars($_votingOpensMon) ?> with the Gala Night in <?= htmlspecialchars($_galaMon) ?> — a landmark celebration of female excellence in Kenya.</p>
-            <p class="split-text">This is more than an awards event — it is a movement that amplifies women's voices, opens doors, and inspires the next generation of female leaders across Kenya and East Africa.</p>
+            <h2 class="split-heading">Recognising Kenya's Most Outstanding Women Under 40</h2>
+            <p class="split-text">The <strong>IKWA Top 50 Under 40 Women in Business</strong> is a premier recognition and summit platform under the Independent Kenya Women Awards (IKWA), dedicated to honouring outstanding young women excelling in business, entrepreneurship, and corporate leadership across Kenya and Africa.</p>
+            <p class="split-text">The platform goes beyond recognition by convening a high-level summit that brings together influential women leaders, industry professionals, entrepreneurs, and corporate stakeholders for dialogue, networking, and strategic engagement. It serves as a catalyst for <strong>visibility, collaboration, investment opportunities, and business growth</strong>.</p>
+            <p class="split-text">The 2026 edition spans <strong>28 award categories</strong>. Voting opens <?= htmlspecialchars($_votingOpensMon) ?> with the Gala Night in <?= htmlspecialchars($_galaMon) ?> at <?= htmlspecialchars($_venueStr) ?>.</p>
             <a href="<?= SITE_URL ?>/nominees" class="theme-btn btn-style-one" style="margin-top:8px;">
                 <span class="btn-title">Meet the Nominees →</span>
             </a>
@@ -243,16 +243,50 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
     </div>
 </div>
 
+<!-- ── Vision & Mission ──────────────────────────────────────── -->
+<section style="padding:70px 0;background:#fafafa;">
+    <div class="auto-container">
+        <div class="text-center mb-5">
+            <span class="pre-tag">Our Purpose</span>
+            <h2 class="section-heading">Vision &amp; Mission</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-6 wow fadeInLeft">
+                <div style="background:#fff;border-left:4px solid var(--dfa-gold);padding:36px;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.06);height:100%;">
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+                        <div style="width:48px;height:48px;border-radius:50%;background:var(--dfa-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <i class="fas fa-eye" style="color:#fff;font-size:20px;"></i>
+                        </div>
+                        <h4 style="margin:0;color:var(--dfa-primary);font-weight:800;font-size:1.2rem;">Our Vision</h4>
+                    </div>
+                    <p style="color:#555;line-height:1.9;font-size:.95rem;">To become the leading platform in Africa that identifies, celebrates, and empowers exceptional women under 40, driving transformative leadership, innovation, and economic impact in business and corporate sectors.</p>
+                </div>
+            </div>
+            <div class="col-md-6 wow fadeInRight" data-wow-delay="0.1s">
+                <div style="background:#fff;border-left:4px solid var(--dfa-primary);padding:36px;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.06);height:100%;">
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+                        <div style="width:48px;height:48px;border-radius:50%;background:var(--dfa-gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <i class="fas fa-bullseye" style="color:#fff;font-size:20px;"></i>
+                        </div>
+                        <h4 style="margin:0;color:var(--dfa-primary);font-weight:800;font-size:1.2rem;">Our Mission</h4>
+                    </div>
+                    <p style="color:#555;line-height:1.9;font-size:.95rem;">To recognize and honour outstanding women in business and entrepreneurship through credible awards and a high-level summit that fosters visibility, mentorship, strategic networking, and access to opportunities that accelerate growth, leadership, and sustainable impact across Kenya and Africa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ── Stats ────────────────────────────────────────────────── -->
 <section class="about-counter" style="background-image:url(<?= SITE_URL ?>/assets/slides/about.webp);">
     <div class="auto-container">
         <div class="row">
             <?php
             $statsArr = [
-                ['20',      '2026 Contestants',   'fa-crown'],
-                ['Jun 1–25','Public Voting 2026', 'fa-vote-yea'],
-                ['Jun 27',  'Grand Finale 2026',  'fa-calendar-alt'],
-                ['KES 10+', 'Vote from Just',     'fa-heart'],
+                ['50',        'Women Recognised',        'fa-crown'],
+                ['28',        'Award Categories',        'fa-trophy'],
+                ['Jul 3–28',  'Voting Window 2026',      'fa-vote-yea'],
+                ['Oct 10',    'Gala Night 2026',         'fa-calendar-alt'],
             ];
             foreach ($statsArr as $idx => [$n,$l,$i]): ?>
             <div class="col-md-3 col-sm-6 counter-col wow zoomIn" data-wow-delay="<?= $idx * 150 ?>ms">
@@ -277,22 +311,22 @@ $_venueStr      = trim(implode(', ', array_filter([$galaAbout['venue_name'] ?? '
             <div class="col-md-4 wow fadeInUp">
                 <div class="step-wrap">
                     <div class="step-num">1</div>
-                    <h5>Phase 1 — Public Voting</h5>
-                    <p>20 contestants compete through public online voting from <strong>June 1–25, 2026</strong>. Fans buy vote bundles (from KES 10) and cast votes for their favourite contestant. The top votes determine the semi-finalists.</p>
+                    <h5>Step 1 — Nominations</h5>
+                    <p>Nominate an outstanding woman under 40 across 28 business and leadership categories. Nominees are reviewed and shortlisted by an independent panel before public voting opens.</p>
                 </div>
             </div>
             <div class="col-md-4 wow fadeInUp" data-wow-delay="0.15s">
                 <div class="step-wrap">
                     <div class="step-num">2</div>
-                    <h5>Phase 2 — Semi-Finalists</h5>
-                    <p>Top-performing contestants advance to Phase 2, completing a detailed profile form — sharing their story, measurements, social handles, and why they should be IKWA Top 50 Under 40 2026.</p>
+                    <h5>Step 2 — Public Voting</h5>
+                    <p>Vote for your champion from <strong>July 3–28, 2026</strong>. Buy vote bundles from KES 10 and cast votes for the women you believe are shaping Kenya's business future. Every vote counts.</p>
                 </div>
             </div>
             <div class="col-md-4 wow fadeInUp" data-wow-delay="0.3s">
                 <div class="step-wrap">
                     <div class="step-num">3</div>
-                    <h5>Grand Finale</h5>
-                    <p>The Gala Night takes place in <strong><?= htmlspecialchars($_galaMon) ?></strong> at <?= htmlspecialchars($_venueStr) ?> — a landmark evening where Kenya's Top 50 Women in Business are celebrated and crowned.</p>
+                    <h5>Step 3 — Gala Night &amp; Summit</h5>
+                    <p>Join us on <strong>October 10, 2026 at 4:00 PM</strong> at <?= htmlspecialchars($_venueStr) ?> — an electrifying gala dinner, awards ceremony and high-level summit celebrating Kenya's Top 50 Women in Business.</p>
                 </div>
             </div>
         </div>
