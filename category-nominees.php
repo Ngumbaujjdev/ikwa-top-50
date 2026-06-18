@@ -19,18 +19,10 @@ if (!$event) {
     exit;
 }
 
-// Fetch nominees filtered to this category
-$nomResp = tuqio_api('/api/public/events/' . urlencode($eventSlug) . '/nominees?category_slug=' . urlencode($catSlug), 30);
-
-$catName   = '';
-$nominees  = [];
-foreach ($nomResp['categories'] ?? [] as $cat) {
-    if (($cat['slug'] ?? '') === $catSlug) {
-        $catName  = $cat['name'] ?? '';
-        $nominees = $cat['candidates'] ?? $cat['nominees'] ?? [];
-        break;
-    }
-}
+// Fetch nominees filtered to this category — API returns flat {category, nominees} when category_slug is set
+$nomResp  = tuqio_api('/api/public/events/' . urlencode($eventSlug) . '/nominees?category_slug=' . urlencode($catSlug), 30);
+$catName  = $nomResp['category']['name'] ?? '';
+$nominees = $nomResp['nominees'] ?? [];
 
 // Sort by votes descending
 usort($nominees, fn($a, $b) => (int)($b['votes_count'] ?? 0) <=> (int)($a['votes_count'] ?? 0));
